@@ -1,128 +1,141 @@
 # Báo Cáo Cá Nhân — Lab 7: Embedding & Vector Store
 
-**Họ tên:** [Tên sinh viên]
-**Nhóm:** [Tên nhóm]
-**Ngày:** [Ngày nộp]
+**Họ tên:** Nguyễn Đình Bình
 
-> **Nộp 1 bản / sinh viên.** Phần nhóm (lựa chọn tài liệu, thiết kế chiến lược, bộ câu hỏi đánh giá, demo) nộp chung 1 bản trong `REPORT_NHOM.md`. Chi tiết thang điểm: `docs/SCORING.md`.
+**MSSV:** 2A202601091
 
-**Tổng điểm phần cá nhân: 60** = Khởi động (5) + Hướng tiếp cận (10) + Hoàn thiện code (30) + Dự đoán độ tương tự (5) + Kết quả truy xuất của tôi (10).
+**Nhóm:** K3 — chủ đề dịch vụ thư viện
+**Ngày:** 2026-08-03
+
+**Tổng điểm phần cá nhân: 60** = Khởi động (5) + Hướng tiếp cận (10) + Hoàn thiện code (30) + Dự đoán độ tương tự (5) + Kết quả truy xuất (10).
 
 ---
 
 ## 1. Khởi động (Warm-up) — Cá nhân (5 điểm)
 
-### Độ tương tự Cosine (Cosine Similarity) (Bài tập 1.1)
+### Độ tương tự Cosine (Bài tập 1.1)
 
-**Độ tương tự cosine cao (High cosine similarity) nghĩa là gì?**
-> *Viết 1-2 câu:*
+**Độ tương tự cosine cao nghĩa là gì?**
 
-**Ví dụ có độ tương tự CAO:**
-- Câu A:
-- Câu B:
-- Tại sao tương đồng:
+Hai vector embedding có cosine similarity cao khi chúng hướng gần giống nhau. Với văn bản, điều đó thường cho thấy hai câu hoặc đoạn đang biểu đạt nội dung tương tự, dù cách dùng từ có thể khác nhau.
 
-**Ví dụ có độ tương tự THẤP:**
-- Câu A:
-- Câu B:
-- Tại sao khác:
+**Ví dụ có độ tương tự cao:**
 
-**Tại sao độ tương tự cosine (cosine similarity) được ưu tiên hơn khoảng cách Euclid (Euclidean distance) cho text embeddings?**
-> *Viết 1-2 câu:*
+- Câu A: Sinh viên được mượn tối đa ba tài liệu trong 15 ngày.
+- Câu B: Thời hạn mượn của sinh viên là 15 ngày với tối đa 3 cuốn.
+- Lý do: Hai câu cùng nói về đối tượng, số lượng và thời hạn mượn, chỉ khác cách diễn đạt.
+
+**Ví dụ có độ tương tự thấp:**
+
+- Câu A: Thư viện cung cấp dịch vụ mượn trả sách cho sinh viên.
+- Câu B: Công thức nấu phở cần chuẩn bị nước dùng và gia vị.
+- Lý do: Hai câu thuộc hai chủ đề không liên quan là dịch vụ thư viện và nấu ăn.
+
+**Tại sao ưu tiên cosine hơn khoảng cách Euclid cho text embeddings?**
+
+Cosine tập trung vào hướng vector nên ít bị ảnh hưởng bởi độ lớn, trong khi Euclid thay đổi theo cả hướng lẫn độ lớn. Hướng vector thường thể hiện quan hệ nội dung phù hợp hơn khi so sánh text embeddings.
 
 ### Bài toán tính toán Chunking (Bài tập 1.2)
 
-**Tài liệu 10,000 ký tự, chunk_size=500, overlap=50. Bao nhiêu chunks?**
-> *Trình bày phép tính:*
-> *Đáp án:*
+Với tài liệu 10.000 ký tự, `chunk_size=500`, `overlap=50`:
 
-**Nếu độ chồng chéo (overlap) tăng lên 100, số lượng chunk thay đổi thế nào? Tại sao muốn độ chồng chéo nhiều hơn?**
-> *Viết 1-2 câu:*
+```text
+ceil((10000 - 50) / (500 - 50))
+= ceil(9950 / 450)
+= ceil(22.111...)
+= 23 chunks
+```
+
+Khi tăng overlap lên 100:
+
+```text
+ceil((10000 - 100) / (500 - 100))
+= ceil(9900 / 400)
+= 25 chunks
+```
+
+Số chunk tăng từ 23 lên 25. Overlap lớn hơn giúp giữ ngữ cảnh ở ranh giới chunk, nhưng làm tăng dung lượng lưu trữ và chi phí truy xuất.
 
 ---
 
 ## 2. Hướng tiếp cận của tôi (My Approach) — Cá nhân (10 điểm)
 
-Giải thích cách tiếp cận của bạn khi lập trình (implement) các phần chính trong gói `src`.
+### Các hàm chia nhỏ
 
-### Các hàm chia nhỏ (Chunking Functions)
+**`SentenceChunker.chunk`:** Tôi dùng regex `(?<=[.!?])(?:[ \t]+|\n+)` để tách sau dấu kết thúc câu khi tiếp theo là khoảng trắng hoặc xuống dòng. Các câu được `strip()`, loại phần rỗng rồi nhóm theo `max_sentences_per_chunk`; văn bản rỗng trả về danh sách rỗng.
 
-**`SentenceChunker.chunk`** — hướng tiếp cận:
-> *Viết 2-3 câu: dùng biểu thức chính quy (regex) gì để phát hiện câu? Xử lý trường hợp ngoại lệ (edge case) nào?*
+**`RecursiveChunker.chunk` / `_split`:** Thuật toán thử lần lượt các separator theo độ ưu tiên, ghép phần nhỏ vào buffer đến giới hạn `chunk_size`, rồi đệ quy phần quá dài bằng separator tiếp theo. Base case là đoạn đã vừa kích thước; nếu hết separator hoặc gặp separator rỗng thì cắt cố định theo ký tự.
 
-**`RecursiveChunker.chunk` / `_split`** — hướng tiếp cận:
-> *Viết 2-3 câu: thuật toán hoạt động thế nào? Base case (trường hợp cơ sở) là gì?*
+**`compute_similarity`:** Tính dot product chia cho tích độ lớn hai vector. Nếu một vector có độ lớn bằng 0 thì trả về `0.0` để tránh chia cho 0.
+
+**`ChunkingStrategyComparator`:** Chạy ba chiến lược fixed-size, sentence và recursive trên cùng văn bản; trả về danh sách chunk, số lượng và độ dài trung bình để so sánh.
 
 ### Lớp EmbeddingStore
 
-**`add_documents` + `search`** — hướng tiếp cận:
-> *Viết 2-3 câu: lưu trữ thế nào? Tính độ tương tự ra sao?*
+**`add_documents` + `search`:** Mỗi `Document` được chuẩn hóa thành record gồm ID, content, bản sao metadata, embedding và storage ID duy nhất. Store luôn giữ bản in-memory, có thể mirror sang ChromaDB nếu khả dụng; tìm kiếm nhúng query, tính dot product, sắp xếp giảm dần rồi lấy `top_k`.
 
-**`search_with_filter` + `delete_document`** — hướng tiếp cận:
-> *Viết 2-3 câu: lọc (filter) trước hay sau? Xóa bằng cách nào?*
+**`search_with_filter` + `delete_document`:** Metadata được lọc trước khi tính similarity. `delete_document` tìm mọi chunk có `metadata['doc_id']` tương ứng, xóa khỏi bộ nhớ và mirror thao tác sang ChromaDB khi backend hoạt động.
 
 ### Tác tử KnowledgeBaseAgent
 
-**`answer`** — hướng tiếp cận:
-> *Viết 2-3 câu: cấu trúc prompt? Cách đưa ngữ cảnh (inject context) vào thế nào?*
+Agent lấy top-k chunk, đánh số từng nguồn và ghép vào phần `Ngữ cảnh` của prompt. Prompt yêu cầu chỉ trả lời từ ngữ cảnh và báo không đủ thông tin nếu thiếu căn cứ, sau đó được truyền cho `llm_fn`.
 
 ---
 
 ## 3. Hoàn thiện code (Core Implementation) — Cá nhân (30 điểm)
 
-Vượt qua bộ kiểm thử là điều kiện tính điểm phần này.
+### Kết quả kiểm thử
 
-### Kết Quả Kiểm Thử (Test Results)
-
+```text
+$ python -m pytest tests/ -v
+collected 42 items
+tests/test_solution.py .......................................... [100%]
+============================= 42 passed in 0.07s =============================
 ```
-# Dán kết quả (output) của: pytest tests/ -v
-```
 
-**Số lượng bài test vượt qua (pass):** __ / 42
+**Số lượng test vượt qua:** 42 / 42
 
 ---
 
 ## 4. Dự đoán độ tương tự (Similarity Predictions) — Cá nhân (5 điểm)
 
 | Cặp | Câu A | Câu B | Dự đoán | Điểm thực tế | Đúng? |
-|------|-----------|-----------|---------|--------------|-------|
-| 1 | | | cao / thấp | | |
-| 2 | | | cao / thấp | | |
-| 3 | | | cao / thấp | | |
-| 4 | | | cao / thấp | | |
-| 5 | | | cao / thấp | | |
+|---|---|---|---|---:|---|
+| 1 | Sinh viên được mượn tối đa ba tài liệu trong 15 ngày. | Thời hạn mượn của sinh viên là 15 ngày với tối đa 3 cuốn. | Cao | 0.5935 | Có |
+| 2 | Tài liệu có thể được gia hạn trước ngày hết hạn. | Bạn đọc được kéo dài thời gian mượn trước khi sách đến hạn. | Cao | 0.5144 | Có |
+| 3 | Thư viện cung cấp dịch vụ mượn trả sách cho sinh viên. | Công thức nấu phở cần chuẩn bị nước dùng và gia vị. | Thấp | 0.2239 | Có |
+| 4 | Tại cơ sở Thủ Đức, sinh viên mượn sách ở phòng C111. | Phòng C111 là nơi làm thủ tục mượn tài liệu tại cơ sở Thủ Đức. | Cao | 0.5802 | Có |
+| 5 | Luận văn và báo cáo khoa học được sử dụng tại thư viện. | Dự báo thời tiết ngày mai có mưa lớn trên diện rộng. | Thấp | 0.2700 | Có |
 
-**Kết quả nào bất ngờ nhất? Điều này nói gì về cách embeddings biểu diễn ý nghĩa?**
-> *Viết 2-3 câu:*
+Cặp 2 có điểm thấp hơn cặp 1 và 4 dù cùng diễn đạt ý gia hạn, vì backend offline dùng character n-gram nên nhạy với mức độ trùng từ. Điều này cho thấy điểm similarity phụ thuộc mạnh vào backend: biểu diễn lexical nhận biết tốt từ/cụm gần nhau nhưng không hiểu đồng nghĩa sâu như mô hình semantic được huấn luyện.
 
 ---
 
 ## 5. Kết quả truy xuất của tôi (Competition Results) — Cá nhân (10 điểm)
 
-Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân của bạn trong gói `src`. **5 câu hỏi này phải trùng với các thành viên cùng nhóm** (xem `REPORT_NHOM.md`).
+Cấu hình: `HeadingSectionChunker(chunk_size=650)`, 11 chunks, backend `offline local UTF-8 char n-gram hashing`. Câu 1 dùng `metadata_filter={"audience": "student"}`. Chi tiết top-3 nằm trong `benchmark_results.md`.
 
-| # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
-|---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| # | Câu hỏi | Top-1 chunk truy xuất được | Score | Liên quan? | Câu trả lời của Agent |
+|---|---|---|---:|---|---|
+| 1 | Sinh viên mượn tài liệu mã M.xxx tối đa bao nhiêu và bao lâu? | Quy định 3 tài liệu trong 15 ngày cho mã M.xxx/MVL.xxx | 0.5739 | Có | Tối đa 3 tài liệu/lượt trong 15 ngày |
+| 2 | Sinh viên được mượn tối đa bao nhiêu giáo trình GT.xxx/M2VL.xxx? | Chính sách tài liệu theo loại và mã tài liệu | 0.5842 | Có | Tối đa 5 giáo trình/lượt |
+| 3 | HCMUS cho mượn tối đa bao nhiêu cuốn mỗi lần? | Mục “Mượn sách” của HCMUS | 0.6794 | Có | Tối đa 5 cuốn/lần |
+| 4 | Tài liệu HCMUS được gia hạn khi nào; quá hạn có gia hạn không? | Mục “Gia hạn, quá hạn và đặt mượn” | 0.6474 | Có | Gia hạn trong 2 ngày trước hạn; quá hạn không được gia hạn |
+| 5 | Mượn sách ở đâu tại cơ sở Thủ Đức HCMUS? | Mục “Mượn sách”, phân biệt hai cơ sở | 0.5951 | Có | Làm thủ tục tại phòng C111 |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** __ / 5
+**Số câu có chunk liên quan trong top-3:** 5 / 5. Cả năm tài liệu đúng đều ở top-1, đạt điểm bằng chứng retrieval **10/10**.
 
-**Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> *Viết 2-3 câu:*
+**Bài học:** Giữ heading cùng nội dung giúp chunk có ngữ cảnh rõ và dễ truy vết nguồn. Đồng thời cần ghi rõ backend embedding vì cùng corpus nhưng cách biểu diễn vector khác nhau có thể làm thứ hạng retrieval thay đổi đáng kể.
 
 ---
 
-## Tự Đánh Giá (Phần Cá Nhân)
+## Tự đánh giá
 
 | Tiêu chí | Điểm tự đánh giá |
-|----------|-------------------|
-| Khởi động (Warm-up) | / 5 |
-| Hướng tiếp cận của tôi (My Approach) | / 10 |
-| Hoàn thiện code (Core Implementation — tests) | / 30 |
-| Dự đoán độ tương tự (Similarity Predictions) | / 5 |
-| Kết quả truy xuất của tôi (Competition Results) | / 10 |
-| **Tổng phần cá nhân** | **/ 60** |
+|---|---:|
+| Khởi động | 5 / 5 |
+| Hướng tiếp cận | 10 / 10 |
+| Hoàn thiện code | 30 / 30 |
+| Dự đoán độ tương tự | 5 / 5 |
+| Kết quả truy xuất | 10 / 10 |
+| **Tổng phần cá nhân** | **60 / 60** |
