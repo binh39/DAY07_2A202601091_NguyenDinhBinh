@@ -52,7 +52,7 @@ BENCHMARKS = [
         "gold_answer": "It is considered lost and the borrower must pay for a replacement.",
         "expected": ["more than 5 days", "considered lost", "replacement"],
         "metadata_filter": None,
-        "gold_doc": "library-access-services-policy",
+        "gold_doc": "undergraduate-library-services",
     },
     {
         "id": 5,
