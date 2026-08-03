@@ -125,27 +125,40 @@ tests/test_solution.py ..........................................       [100%]
 ## 5. Kết quả truy xuất của tôi (Competition Results) — Cá nhân (10 điểm)
 
 Tôi chạy cùng 5 câu hỏi chuẩn ghi trong `REPORT_NHOM.md` bằng
-`HeadingAwareChunker(chunk_size=1200)` và mô hình
-`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. Bộ dữ liệu gồm
-8 tài liệu VinUni Library đã làm sạch, tạo 68 chunk. Câu 1 dùng bộ lọc
-`audience=student`; các câu còn lại tìm trên toàn bộ corpus.
+`HeadingAwareChunker(chunk_size=1200)` và model local
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
+Bộ dữ liệu gồm 7 tài liệu VinUni Library đã làm sạch, tạo 48 chunk. Câu 1 và
+câu 3 dùng bộ lọc `audience=student`; các câu còn lại tìm trên toàn bộ corpus.
+Kết quả dùng local multilingual embedding nên phù hợp hơn để đánh giá mức độ liên
+quan ngữ nghĩa của các query tiếng Anh trong corpus.
 
 
 | # | Câu hỏi (Query)                                            | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt)                                                           |
 | - | ------------------------------------------------------------ | ------------------------------------------ | ------------ | --------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1 | Undergraduate: số item, thời hạn, số lần gia hạn?      | `_Q1_TOP1_`                                | `_Q1_SCORE_` | `_Q1_RELEVANT_`                   | 3 items, 2 weeks, gia hạn một lần trong 1 tuần                                              |
-| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên?             | `_Q2_TOP1_`                                | `_Q2_SCORE_` | `_Q2_RELEVANT_`                   | Đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
-| 3 | Tài liệu được giữ để nhận trong bao lâu?           | `_Q3_TOP1_`                                | `_Q3_SCORE_` | `_Q3_RELEVANT_`                   | Giữ 2 ngày, sau đó yêu cầu bị hủy                                                       |
-| 4 | Thiết bị quá hạn hơn 5 ngày thì sao?                  | `_Q4_TOP1_`                                | `_Q4_SCORE_` | `_Q4_RELEVANT_`                   | Được xem là mất và phải trả chi phí thay thế                                          |
-| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | `_Q5_TOP1_`                                | `_Q5_SCORE_` | `_Q5_RELEVANT_`                   | Gửi reserve request form ít nhất 8 tuần trước khóa học                                  |
+| 1 | Undergraduate: số item, thời hạn, số lần gia hạn? | `undergraduate-library-services::chunk_1` | 0,687499 | Có, hạng 1 | 3 items, 2 weeks, gia hạn một lần trong 1 tuần |
+| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên? | `library-room-booking::chunk_0` | 0,598840 | Có, hạng 1 | Đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
+| 3 | Tài liệu được giữ để nhận trong bao lâu? | `undergraduate-library-services::chunk_2` | 0,683093 | Có trong top-3, hạng 2 | Top-1 nói về thiết bị nên agent không trả lời đúng thời hạn giữ tài liệu |
+| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | `undergraduate-library-services::chunk_2` | 0,789779 | Có, hạng 1 | Được xem là mất và phải trả chi phí thay thế |
+| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | `library-course-reserve::chunk_2` | 0,738828 | Có, hạng 1 | Gửi reserve request form ít nhất 8 tuần trước khóa học |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** `_TOP3_SUCCESSES_` / 5
-**Điểm retrieval theo rubric:** `_BENCHMARK_SCORE_` / 10.
+**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** **5 / 5**
+**Điểm retrieval theo rubric:** **9 / 10**.
 
 Kết quả đầy đủ có thể tái lập bằng `python bench.py --provider local` và được
-lưu trong `report/benchmark_results.json`. Agent dùng câu trả lời trích xuất
+lưu trong `report/benchmark_results_local.json`. Agent dùng câu trả lời trích xuất
 offline: chỉ chọn câu từ context đã retrieve và gắn chỉ số nguồn, không phát
 sinh thêm sự kiện khi máy không có API key.
+
+**A/B metadata filter và failure case:**
+
+> Với query 1, khi dùng `audience=student`, top-1 là
+> `undergraduate-library-services` (0,687499). Khi bỏ filter, top-1 chuyển thành
+> `faculty-library-services` (0,706078), tức có thể trả về quyền mượn của đối tượng
+> sai. Filter đã giảm nhiễu theo audience. Failure case của strategy xuất hiện ở
+> query 3: chunk chứa câu “Requested items will be held for two days” ở hạng 2
+> (0,605447), trong khi chunk hạng 1 nói về equipment loans (0,683093). Vì agent
+> trích top-1, câu trả lời không có đáp án dù evidence đã nằm trong top-3. Cách cải
+> thiện là giảm `chunk_size`, thêm overlap, hoặc cho agent tổng hợp nhiều chunk.
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
 
@@ -164,5 +177,5 @@ sinh thêm sự kiện khi máy không có API key.
 | Hướng tiếp cận của tôi (My Approach)           | 10 / 10                     |
 | Hoàn thiện code (Core Implementation — tests)     | 30 / 30                     |
 | Dự đoán độ tương tự (Similarity Predictions) | 5 / 5                       |
-| Kết quả truy xuất của tôi (Competition Results) | `_BENCHMARK_SCORE_` / 10    |
-| **Tổng phần cá nhân (trước phản hồi demo)**  | **`_PERSONAL_TOTAL_` / 60** |
+| Kết quả truy xuất của tôi (Competition Results) | 9 / 10 |
+| **Tổng phần cá nhân (trước phản hồi demo)** | **59 / 60** |
