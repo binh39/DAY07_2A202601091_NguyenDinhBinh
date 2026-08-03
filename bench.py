@@ -55,7 +55,7 @@ BENCHMARK_QUERIES = [
 ]
 
 
-def run_benchmark(provider: str = "mock", data_dir: str = "data/k3_university") -> dict:
+def run_benchmark(provider: str = "mock", data_dir: str = "data/vinuni_library") -> dict:
     embedding_fn = _mock_embed
     if provider == "local":
         try:
@@ -66,7 +66,7 @@ def run_benchmark(provider: str = "mock", data_dir: str = "data/k3_university") 
 
     chunker = SentenceChunker(max_sentences_per_chunk=3)
     
-    # Target data directory (fallback to data if k3_university empty)
+    # Target data directory (fallback to data if target dir empty)
     path = Path(data_dir)
     if not path.exists() or not list(path.glob("*.md")):
         path = Path("data")
@@ -121,6 +121,6 @@ def run_benchmark(provider: str = "mock", data_dir: str = "data/k3_university") 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run Lab 7 Benchmark Evaluation")
     parser.add_argument("--provider", choices=["mock", "local", "openai"], default="mock", help="Embedding provider")
-    parser.add_argument("--data-dir", default="data/k3_university", help="Data directory")
+    parser.add_argument("--data-dir", default="data/vinuni_library", help="Data directory")
     args = parser.parse_args()
     run_benchmark(provider=args.provider, data_dir=args.data_dir)

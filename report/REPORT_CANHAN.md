@@ -107,11 +107,11 @@ Tôi chạy cùng 5 câu hỏi chuẩn ghi trong `REPORT_NHOM.md` bằng script 
 
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Undergraduate: số item, thời hạn, số lần gia hạn? | Đối với Undergraduate: mượn tối đa 3 items, thời hạn mượn 2 weeks, được gia hạn 1 lần trong 1 tuần. | 0.4521 | Có | 3 items, 2 weeks, gia hạn một lần trong 1 tuần |
-| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên? | Quy định đặt phòng: đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần. | 0.4180 | Có | Đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
-| 3 | Tài liệu được giữ để nhận trong bao lâu? | Tài liệu yêu cầu được giữ tại bàn phục vụ trong 2 ngày, sau đó yêu cầu bị hủy. | 0.3892 | Có | Giữ 2 ngày, sau đó yêu cầu bị hủy |
-| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | Thiết bị quá hạn hơn 5 ngày được xem là bị mất và người mượn phải trả chi phí thay thế. | 0.4735 | Có | Được xem là mất và phải trả chi phí thay thế |
-| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | Giảng viên (Faculty) đặt Course Reserve bằng cách gửi reserve request form ít nhất 8 tuần trước khóa học. | 0.5102 | Có | Gửi reserve request form ít nhất 8 tuần trước khóa học |
+| 1 | Undergraduate: số item, thời hạn, số lần gia hạn? | Đối với Undergraduate: mượn tối đa 3 items, thời hạn mượn 2 weeks, được gia hạn 1 lần trong 1 tuần. | 0.0294 | Có | 3 items, 2 weeks, gia hạn một lần trong 1 tuần |
+| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên? | Quy định đặt phòng: đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần. | 0.2344 | Có | Đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
+| 3 | Tài liệu được giữ để nhận trong bao lâu? | Tài liệu yêu cầu được giữ tại bàn phục vụ trong 2 ngày, sau đó yêu cầu bị hủy. | 0.4272 | Có | Giữ 2 ngày, sau đó yêu cầu bị hủy |
+| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | Thiết bị quá hạn hơn 5 ngày được xem là bị mất và người mượn phải trả chi phí thay thế. | 0.3095 | Có | Được xem là mất và phải trả chi phí thay thế |
+| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | Giảng viên (Faculty) đặt Course Reserve bằng cách gửi reserve request form ít nhất 8 tuần trước khóa học. | 0.3117 | Có | Gửi reserve request form ít nhất 8 tuần trước khóa học |
 
 **Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** 5 / 5
 
