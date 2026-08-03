@@ -123,7 +123,14 @@ def robots_allowed(url: str, user_agent: str) -> bool:
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
     parser = RobotFileParser(robots_url)
     try:
-        parser.read()
+        # RobotFileParser.read() does not let us set request headers. Some
+        # sites treat its default Python user agent differently from the one
+        # used for the actual page fetch, which can produce a false deny.
+        request = Request(robots_url, headers={"User-Agent": user_agent, "Accept": "text/plain,*/*;q=0.1"})
+        with urlopen(request, timeout=20) as response:  # noqa: S310 - host comes from a course-supplied URL.
+            charset = response.headers.get_content_charset() or "utf-8"
+            robots_text = response.read().decode(charset, errors="replace")
+        parser.parse(robots_text.splitlines())
     except (HTTPError, URLError, OSError) as error:
         print(f"Skipping {url}: cannot verify {robots_url} ({error})", file=sys.stderr)
         return False
