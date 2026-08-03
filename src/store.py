@@ -43,7 +43,7 @@ class EmbeddingStore:
         storage_id = f"{self._collection_name}::{self._next_index}::{doc.id}"
         self._next_index += 1
         return {
-            "id": doc.id,
+            "id": storage_id,
             "storage_id": storage_id,
             "content": doc.content,
             "metadata": metadata,
@@ -54,20 +54,16 @@ class EmbeddingStore:
         if top_k <= 0 or not records:
             return []
         query_embedding = self._embedding_fn(query)
-        ranked = sorted(
-            records,
-            key=lambda record: _dot(query_embedding, record["embedding"]),
-            reverse=True,
-        )
-        return [
+        scored = [
             {
                 "id": record["id"],
                 "content": record["content"],
                 "metadata": dict(record["metadata"]),
                 "score": _dot(query_embedding, record["embedding"]),
             }
-            for record in ranked[:top_k]
+            for record in records
         ]
+        return sorted(scored, key=lambda item: item["score"], reverse=True)[:top_k]
 
     def add_documents(self, docs: list[Document]) -> None:
         """

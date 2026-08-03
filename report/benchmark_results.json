@@ -1,0 +1,1334 @@
+{
+  "backend": "offline local UTF-8 char n-gram hashing",
+  "data_dir": "data/vinuni_library",
+  "scoring": "answer-bearing chunk at top-1 and correct extractive answer = 2; evidence at top-2/3 = 1; no evidence in top-3 = 0",
+  "queries": [
+    {
+      "type": "số liệu + metadata filter",
+      "query": "How many items may a library patron borrow and for how long?",
+      "gold": "For the student audience: up to 3 items for two weeks per item.",
+      "doc_id": "undergraduate-library-services",
+      "expected_section": "Borrowing privileges",
+      "evidence_phrases": [
+        "borrow up to 3 items during two weeks per item"
+      ],
+      "metadata_filter": {
+        "audience": "student"
+      }
+    },
+    {
+      "type": "điều kiện",
+      "query": "When is renewal of a library item not allowed?",
+      "gold": "An overdue item cannot be renewed, and renewal is not allowed if someone else has requested the item.",
+      "doc_id": "library-access-services-policy",
+      "expected_section": "Borrowing Rules / Renewals",
+      "evidence_phrases": [
+        "overdue items can't be renewed",
+        "only if no one else has requested the item"
+      ],
+      "metadata_filter": null
+    },
+    {
+      "type": "quy trình",
+      "query": "How should faculty place materials on Course Reserve, and when must they submit the request?",
+      "gold": "Submit the reserve request form from the website or first-floor circulation desk at least 8 weeks before the course starts.",
+      "doc_id": "library-course-reserve",
+      "expected_section": "For Faculty",
+      "evidence_phrases": [
+        "reserve request form",
+        "at least 8 weeks"
+      ],
+      "metadata_filter": null
+    },
+    {
+      "type": "liệt kê",
+      "query": "Who may access the VinUni 24/7 Learning Space after the library closes?",
+      "gold": "Current VinUni students, faculty, and staff.",
+      "doc_id": "library-hours-access",
+      "expected_section": "Access",
+      "evidence_phrases": [
+        "restricted to current vinuni students, faculty, and staff"
+      ],
+      "metadata_filter": null
+    },
+    {
+      "type": "ngoại lệ",
+      "query": "Under which exceptional circumstances may a VinUni library overdue fine be waived?",
+      "gold": "Only for unforeseen circumstances, such as hospitalization or serious illness, that made timely return or renewal impossible.",
+      "doc_id": "library-fines-damages",
+      "expected_section": "Library Fines Damage and Replacement Charges",
+      "evidence_phrases": [
+        "unforeseen circumstances",
+        "hospitalization or serious illness"
+      ],
+      "metadata_filter": null
+    }
+  ],
+  "strategies": [
+    {
+      "owner": "Pham Dinh Minh",
+      "strategy": "HeadingSection(1200)",
+      "chunk_count": 68,
+      "retrieval_score": 8,
+      "results": [
+        {
+          "query_id": 1,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be no",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.452156,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be rene"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.439473,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment."
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.369109,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Eq"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "relevant_position": null,
+          "answer_correct": false,
+          "agent_answer": "Trích đoạn căn cứ: ## 13. How to renew a borrowed print book? Go to library home page at Library – VinUniversity Log in with your VinUni ID (more log in tips can be found HERE ) Click RENEW ALL if you wish to renew all the borrowed books. Or click LOAN and RENEW individual books. TIPS: Please do the renewal one day just before the original due date to achieve the longest renewed due date. Read this Libguide for more details: Request a print book for pick-up service/ Renew a print book – Books @ VinUni Library – LibGuides at Vin University",
+          "points": 0,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 15,
+              "score": 0.408795,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "## 13. How to renew a borrowed print book? Go to library home page at Library – VinUniversity Log in with your VinUni ID (more log in tips can be found HERE ) Click RENEW ALL if you wish to renew all the borrowed books. Or click LOAN and RE"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 2,
+              "score": 0.407754,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "## Fees for repair or replacement based on the conditions of library items as follows ## Conditions ## Descriptions ## Minor damage Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not a"
+            },
+            {
+              "rank": 3,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 1,
+              "score": 0.402906,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "## Borrowing privileges Graduate students may borrow up to 5 items at a time for up to one month per item. Books may be renewed once for two weeks. Renewals of library materials are allowed if there has been no request for that material fro"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 2,
+              "score": 0.62592,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offe"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 1,
+              "score": 0.501618,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "## Students Physical course reserves are found at the circulation desk. Course reserves are organized by call number. You will need the call number to access course reserves. Course reserves can be used in the library only for a maximum of"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 19,
+              "score": 0.495833,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "## For more detailed, please see the steps below 17. If I have suggestions for the library, who should I contact? Or which mailbox should I use? How should I proceed? The library welcomes constructive contributions and suggestions from read"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current VinUni ID card. Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to access library materials need to apply for a library card. 24/7 learning space: access to the 24/7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only. Location: Building A, VinUniversity. Vinhomes Ocean Park, Gia Lam District, Hanoi.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-hours-access",
+              "chunk_index": 1,
+              "score": 0.669364,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current VinUni ID card. Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to acc"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 3,
+              "score": 0.516654,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "## 3. Where can I find the rules, regulations, and procedures for borrowing/returning books at the library? Please refer to the library policy on the library’s website: Library – VinUniversity"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 2,
+              "score": 0.500002,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "## 1.2. Library access VinUni ID Required: Only students, faculty, and staff with a valid VinUni ID can enter the library, borrow items, or use electronic resources. IDs must be shown when requested. Non-Regular Users: Adjunct, affiliated f"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ## Fees for repair or replacement based on the conditions of library items as follows ## Conditions ## Descriptions ## Minor damage Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or renew library items on time. For appeals, please email the library at [email protected]. Appeals will be handled on a case-by-case basis.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 2,
+              "score": 0.459611,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "## Fees for repair or replacement based on the conditions of library items as follows ## Conditions ## Descriptions ## Minor damage Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not a"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 2,
+              "score": 0.41592,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "## 1.2. Library access VinUni ID Required: Only students, faculty, and staff with a valid VinUni ID can enter the library, borrow items, or use electronic resources. IDs must be shown when requested. Non-Regular Users: Adjunct, affiliated f"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 12,
+              "score": 0.41516,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "## 10. Where can I see the return date or overdue book return date? To view information about borrowing books, due dates, or overdue status, you can visit the website Library – VinUniversity and select the ” My Library Account” section. You"
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_id": 1,
+          "filtered_top_3": [
+            [
+              "undergraduate-library-services",
+              1
+            ],
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              2
+            ]
+          ],
+          "unfiltered_top_3": [
+            [
+              "undergraduate-library-services",
+              1
+            ],
+            [
+              "faculty-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              0
+            ]
+          ],
+          "changed": true,
+          "filtered_evidence_position": 1,
+          "unfiltered_evidence_position": 1,
+          "filtered_answer_correct": true,
+          "unfiltered_answer_correct": true,
+          "unfiltered_agent_answer": "Trích đoạn căn cứ: ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be no",
+          "unfiltered_details": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.452156,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.444285,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.439473,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "Pham Duc Trung",
+      "strategy": "Recursive(500)",
+      "chunk_count": 72,
+      "retrieval_score": 9,
+      "results": [
+        {
+          "query_id": 1,
+          "relevant_position": 2,
+          "answer_correct": false,
+          "agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges",
+          "points": 1,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.444248,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.437296,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through libra"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.373927,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be ret"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: Course Reserve Books Yes (2 hours) Circulation Desk (1F) 1 item/user/time; short-term use only Borrowing Rules Return or renew before due time; overdue items can’t be renewed. Renewal period = half of the original loan, allowed only if no one else has requested the item. Report any damage to library staff before check-out/check-in. If the due date is a holiday, it’s extended to the next open day. Do not hide, misplace, or take items without proper checkout.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 6,
+              "score": 0.403929,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Course Reserve Books Yes (2 hours) Circulation Desk (1F) 1 item/user/time; short-term use only Borrowing Rules Return or renew before due time; overdue items can’t be renewed. Renewal period = half of the original loan, allowed only if no o"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 3,
+              "score": 0.403903,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitaliz"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 16,
+              "score": 0.38688,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "## 15. Can I borrow someone else’s library card to access the library? No, you cannot. Sharing your VinUni library ID or library card with others is strictly prohibited. ## 16. How are books arranged on the shelves?"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 2,
+              "score": 0.615347,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 1,
+              "score": 0.519227,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "Physical course reserves are found at the circulation desk. Course reserves are organized by call number. You will need the call number to access course reserves. Course reserves can be used in the library only for a maximum of two hours. U"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 8,
+              "score": 0.496723,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "Based on library approval · Guests / Interns / Alumni Not eligible to borrow ## Note Faculty borrowing textbooks for teaching can request a 6-month loan, but items may be recalled if requested by others. Request for extension should be made"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: 24/7 learning space: access to the 24/7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only. Location: Building A, VinUniversity. Vinhomes Ocean Park, Gia Lam District, Hanoi.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-hours-access",
+              "chunk_index": 2,
+              "score": 0.66796,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "24/7 learning space: access to the 24/7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only. Location: Building A, VinUniversity. Vinhomes Ocean Park, Gia Lam District, Hanoi."
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-hours-access",
+              "chunk_index": 1,
+              "score": 0.607722,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "Saturday and Sunday: 9:00 am – 5:00 pm The 24/7 learning space will always remain open. ## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current VinUni ID card. Staff"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 11,
+              "score": 0.506166,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "To view information about borrowing books, due dates, or overdue status, you can visit the website Library – VinUniversity and select the ” My Library Account” section. Your login credentials will be your VinUni account. Please read this li"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or renew library items on time. For appeals, please email the library at [email protected]. Appeals will be handled on a case-by-case basis.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 3,
+              "score": 0.47355,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitaliz"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 11,
+              "score": 0.431261,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "To view information about borrowing books, due dates, or overdue status, you can visit the website Library – VinUniversity and select the ” My Library Account” section. Your login credentials will be your VinUni account. Please read this li"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 13,
+              "score": 0.424881,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "Academic use only. Max: 2 hours/session, 2 sessions/day (for all rooms combined). Arrive on time: Bookings will be cancelled after 10 minutes of no show. Check the instructions before using any equipment. Report on any issues to library sta"
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_id": 1,
+          "filtered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              1
+            ],
+            [
+              "undergraduate-library-services",
+              3
+            ]
+          ],
+          "unfiltered_top_3": [
+            [
+              "library-faq",
+              3
+            ],
+            [
+              "faculty-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              0
+            ]
+          ],
+          "changed": true,
+          "filtered_evidence_position": 2,
+          "unfiltered_evidence_position": null,
+          "filtered_answer_correct": false,
+          "unfiltered_answer_correct": false,
+          "unfiltered_agent_answer": "Trích đoạn căn cứ: ## 4. Do I have to pay to borrow books from the library? No, you do not. You can borrow books from library for free. ## 5. How can I borrow library books to take home? You can use the self – check machine on either the 1st floor or the 2nd floor to borrow or return print books. The 24/7 book return machine at the library main entrance is just for checking in books only. Please click here to know how to borrow, return and renew books with self-check machines in the library.",
+          "unfiltered_details": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 3,
+              "score": 0.464113,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.448134,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.444248,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "Dong Dai Huy",
+      "strategy": "Sentence(3)",
+      "chunk_count": 109,
+      "retrieval_score": 8,
+      "results": [
+        {
+          "query_id": 1,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.520543,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.369062,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.347647,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "You will be notified by e-mail when your items are ready for pick up. Up-to-date status reports are also available in your library account. You can borrow the books from the VinUni Library circulation counter."
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "relevant_position": null,
+          "answer_correct": false,
+          "agent_answer": "Trích đoạn căn cứ: Go to library home page at Library – VinUniversity Log in with your VinUni ID (more log in tips can be found HERE ) Click RENEW ALL if you wish to renew all the borrowed books. Or click LOAN and RENEW individual books. TIPS: Please do the renewal one day just before the original due date to achieve the longest renewed due date.",
+          "points": 0,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 25,
+              "score": 0.404157,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "Go to library home page at Library – VinUniversity Log in with your VinUni ID (more log in tips can be found HERE ) Click RENEW ALL if you wish to renew all the borrowed books. Or click LOAN and RENEW individual books. TIPS: Please do the r"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.400196,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 29,
+              "score": 0.399861,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "Can I borrow someone else’s library card to access the library? No, you cannot. Sharing your VinUni library ID or library card with others is strictly prohibited."
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 2,
+              "score": 0.62592,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offe"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 14,
+              "score": 0.516641,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "Request for extension should be made to [email protected] ## 2.3. Requesting Books or CDs/DVDs Patrons can request items that are currently checked out via the . ## Requests won’t be accepted if The item is in the Course Reserve."
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 1,
+              "score": 0.468772,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "You will need the call number to access course reserves. Course reserves can be used in the library only for a maximum of two hours. Users may borrow a maximum of 2 reserve items at a time."
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current VinUni ID card. Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to access library materials need to apply for a library card. 24/7 learning space: access to the 24/7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-hours-access",
+              "chunk_index": 1,
+              "score": 0.691129,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current VinUni ID card. Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to acc"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 0,
+              "score": 0.510454,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "# VinUni Library Frequently Asked Questions ## 1. What are Library operating hours? ## The library operating hours are updating below Opening hours from July to August, 2024 Monday to Friday: 8:45 am – 5:00 pm Saturday and Sunday: Closed (e"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 3,
+              "score": 0.4943,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "Non-Regular Users: Adjunct, affiliated faculty, and eligible Vingroup or partner staff may apply for access via the on the library website. Access Restriction: Library resources and facilities are for VinUni members only. Sharing your VinUn"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or renew library items on time. For appeals, please email the library at [email protected].",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 5,
+              "score": 0.494484,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or r"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.411311,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 22,
+              "score": 0.408189,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "Equipment must be returned in person to staff at the circulation desk (1F). The library may recall items for maintenance or other needs. Fine waivers or loan extensions require approval from university leadership."
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_id": 1,
+          "filtered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              1
+            ],
+            [
+              "undergraduate-library-services",
+              2
+            ]
+          ],
+          "unfiltered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "faculty-library-services",
+              0
+            ],
+            [
+              "library-faq",
+              5
+            ]
+          ],
+          "changed": true,
+          "filtered_evidence_position": 1,
+          "unfiltered_evidence_position": 1,
+          "filtered_answer_correct": true,
+          "unfiltered_answer_correct": true,
+          "unfiltered_agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons.",
+          "unfiltered_details": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.520543,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.506533,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 5,
+              "score": 0.425604,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "Nguyen Dinh Binh",
+      "strategy": "Fixed(500,50)",
+      "chunk_count": 70,
+      "retrieval_score": 7,
+      "results": [
+        {
+          "query_id": 1,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.503755,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.403343,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds You can request books from the VinUni Li"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.370731,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also available for borrowing books. Requested items will be held for two days for you to pick up. ## Equipment loans Equipmen"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "relevant_position": null,
+          "answer_correct": false,
+          "agent_answer": "Trích đoạn căn cứ: # Graduate Students Faculty and Instructors Library Services ## Borrowing ## My Library Card Your VinUniversity ID serves as your library card. Use it to borrow library materials or equipment. ## Borrowing privileges Graduate students may borrow up to 5 items at a time for up to one month per item. Books may be renewed once for two weeks. Renewals of library materials are allowed if there has been no request for that material from other patrons. Materials that are not overdue may be renewed",
+          "points": 0,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.451981,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "# Graduate Students Faculty and Instructors Library Services ## Borrowing ## My Library Card Your VinUniversity ID serves as your library card. Use it to borrow library materials or equipment. ## Borrowing privileges Graduate students may b"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 13,
+              "score": 0.40382,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "the search box then select library catalog (default search is ‘Everything’). You can also search with keyworks and then apply a filter to your results. Filters are shown to the left of your search results. Read this libguide for more detail"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.403444,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: ly for a maximum of two hours. Users may borrow a maximum of 2 reserve items at a time. ## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 1,
+              "score": 0.593754,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "ly for a maximum of two hours. Users may borrow a maximum of 2 reserve items at a time. ## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, i"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 2,
+              "score": 0.534258,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form",
+              "preview": "ould be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance."
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 0,
+              "score": 0.496402,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "# Library Course Reserve Your instructor uses course reserves to provide you with access to selected readings from print and electronic resources such as books, lecture notes, e-books, e-journal articles, and scanned excerpts. ## Students P"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "relevant_position": 3,
+          "answer_correct": false,
+          "agent_answer": "Trích đoạn căn cứ: ay: 8:45 am – 9:00 pm Saturday and Sunday: 9:00 am – 5:00 pm The 24/7 learning space will always remain open. ## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current VinUni ID card. Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to access library materials need to apply for a library card. 24/7 learning space: access to the 24/7 Learning space after the Library closes is restr",
+          "points": 1,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-hours-access",
+              "chunk_index": 1,
+              "score": 0.735056,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "ay: 8:45 am – 9:00 pm Saturday and Sunday: 9:00 am – 5:00 pm The 24/7 learning space will always remain open. ## 2) Access Students, faculty, staff, alumni, and members of the University can access the university library using their current"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 16,
+              "score": 0.529704,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": ", you cannot. Sharing your VinUni library ID or library card with others is strictly prohibited. ## 16. How are books arranged on the shelves? VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange b"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-hours-access",
+              "chunk_index": 2,
+              "score": 0.523638,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only. Location: Building A, VinUniversity. Vinhomes Ocean Park, Gia Lam District, Hanoi."
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: s notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or renew library items on time. For appeals, please email the library at [email protected]. Appeals will be handled on a case-by-case basis.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 3,
+              "score": 0.483937,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "s notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or renew library items on"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 1,
+              "score": 0.448305,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "ons. Materials that are not overdue may be renewed by phone or in-person at the circulation desk. Overdue materials must be renewed in-person at the circulation desk. Requests and Hold You can request books from the VinUni Library online li"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 14,
+              "score": 0.436686,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "heck the instructions before using any equipment. Report on any issues to library staff. ## 4. Library regulation violations ## 4.1. Consequences Students who break library rules may face penalties based on VinUni’s Student Code of Conduct."
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_id": 1,
+          "filtered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              1
+            ],
+            [
+              "undergraduate-library-services",
+              2
+            ]
+          ],
+          "unfiltered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "faculty-library-services",
+              0
+            ],
+            [
+              "library-faq",
+              3
+            ]
+          ],
+          "changed": true,
+          "filtered_evidence_position": 1,
+          "unfiltered_evidence_position": 1,
+          "filtered_answer_correct": true,
+          "unfiltered_answer_correct": true,
+          "unfiltered_agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st",
+          "unfiltered_details": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.503755,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.500381,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 3,
+              "score": 0.472291,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "Nguyen Quang Tuong",
+      "strategy": "Paragraph(800)",
+      "chunk_count": 44,
+      "retrieval_score": 8,
+      "results": [
+        {
+          "query_id": 1,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 wee",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.506234,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.383648,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be notified by e-mail when your items are ready for pick up. Up-to-date status reports are also available in your"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.37421,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item",
+              "preview": "Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may de"
+            }
+          ]
+        },
+        {
+          "query_id": 2,
+          "relevant_position": null,
+          "answer_correct": false,
+          "agent_answer": "Trích đoạn căn cứ: # Graduate Students Faculty and Instructors Library Services ## Borrowing ## My Library Card Your VinUniversity ID serves as your library card. Use it to borrow library materials or equipment. ## Borrowing privileges Graduate students may borrow up to 5 items at a time for up to one month per item. Books may be renewed once for two weeks. Renewals of library materials are allowed if there has been no request for that material from other patrons. Materials that are not overdue may be renewed by phone or in-person at the circulation desk. Overdue materials must be renewed in-person at the circul",
+          "points": 0,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.421809,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "# Graduate Students Faculty and Instructors Library Services ## Borrowing ## My Library Card Your VinUniversity ID serves as your library card. Use it to borrow library materials or equipment. ## Borrowing privileges Graduate students may b"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.411125,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 8,
+              "score": 0.410143,
+              "relevant": false,
+              "relevance_reason": "missing evidence: overdue items can't be renewed; only if no one else has requested the item",
+              "preview": "You can also search with keyworks and then apply a filter to your results. Filters are shown to the left of your search results. Read this libguide for more details. ## 13. How to renew a borrowed print book? Go to library home page at Libr"
+            }
+          ]
+        },
+        {
+          "query_id": 3,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 1,
+              "score": 0.585054,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve for"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 0,
+              "score": 0.571941,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "# Library Course Reserve Your instructor uses course reserves to provide you with access to selected readings from print and electronic resources such as books, lecture notes, e-books, e-journal articles, and scanned excerpts. ## Students P"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 11,
+              "score": 0.499487,
+              "relevant": false,
+              "relevance_reason": "missing evidence: reserve request form; at least 8 weeks",
+              "preview": "17. If I have suggestions for the library, who should I contact? Or which mailbox should I use? How should I proceed? The library welcomes constructive contributions and suggestions from readers. There are some ways you can contact us as be"
+            }
+          ]
+        },
+        {
+          "query_id": 4,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to access library materials need to apply for a library card. 24/7 learning space: access to the 24/7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only. Location: Building A, VinUniversity. Vinhomes Ocean Park, Gia Lam District, Hanoi.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-hours-access",
+              "chunk_index": 1,
+              "score": 0.67616,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Staff from other Vingroup’s Profits and Losts (P&Ls) or VinUni’s counterparts who wish to access library materials need to apply for a library card. 24/7 learning space: access to the 24/7 Learning space after the Library closes is restrict"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 0,
+              "score": 0.543771,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "# VinUni Library Frequently Asked Questions ## 1. What are Library operating hours? ## The library operating hours are updating below Opening hours from July to August, 2024 Monday to Friday: 8:45 am – 5:00 pm Saturday and Sunday: Closed (e"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 7,
+              "score": 0.532972,
+              "relevant": false,
+              "relevance_reason": "missing evidence: restricted to current vinuni students, faculty, and staff",
+              "preview": "## 11. After returning the book to the library, why do I still see it listed as overdue in my account? First, please be sure that you returned the books at self-check machines or 24/7-return-station in library before bringing the books to t"
+            }
+          ]
+        },
+        {
+          "query_id": 5,
+          "relevant_position": 1,
+          "answer_correct": true,
+          "agent_answer": "Trích đoạn căn cứ: Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitalization or serious illness) which has made it impossible to return or renew library items on time. For appeals, please email the library at [email protected]. Appeals will be handled on a case-by-case basis.",
+          "points": 2,
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 2,
+              "score": 0.47355,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases",
+              "preview": "Library patrons will receive reminders to return or renew materials. Failure to receive this notice is not an acceptable reason to waive an overdue fine. Waiving overdue fines is only permitted for unforeseen circumstances (e.g., hospitaliz"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 8,
+              "score": 0.437764,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "Academic use only. Max: 2 hours/session, 2 sessions/day (for all rooms combined). Arrive on time: Bookings will be cancelled after 10 minutes of no show. Check the instructions before using any equipment. Report on any issues to library sta"
+            },
+            {
+              "rank": 3,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 1,
+              "score": 0.435072,
+              "relevant": false,
+              "relevance_reason": "missing evidence: unforeseen circumstances; hospitalization or serious illness",
+              "preview": "You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be notified by e-mail when your items are ready for pick up. Up-to-date status reports are also available in your"
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_id": 1,
+          "filtered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "undergraduate-library-services",
+              1
+            ],
+            [
+              "undergraduate-library-services",
+              2
+            ]
+          ],
+          "unfiltered_top_3": [
+            [
+              "undergraduate-library-services",
+              0
+            ],
+            [
+              "library-faq",
+              2
+            ],
+            [
+              "faculty-library-services",
+              0
+            ]
+          ],
+          "changed": true,
+          "filtered_evidence_position": 1,
+          "unfiltered_evidence_position": 1,
+          "filtered_answer_correct": true,
+          "unfiltered_answer_correct": true,
+          "unfiltered_agent_answer": "Trích đoạn căn cứ: # Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 wee",
+          "unfiltered_details": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.506234,
+              "relevant": true,
+              "relevance_reason": "contains all required evidence phrases"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 2,
+              "score": 0.472664,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            },
+            {
+              "rank": 3,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.468902,
+              "relevant": false,
+              "relevance_reason": "missing evidence: borrow up to 3 items during two weeks per item"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

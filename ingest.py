@@ -158,8 +158,8 @@ def _self_check() -> int:
     assert all(c.id.startswith("demo-policy::chunk_") for c in chunks), chunks
 
     print(
-        f"ingest self-check OK: parse được {len(meta)} khóa metadata, "
-        f"tạo {len(chunks)} chunk (mỗi chunk giữ doc_id + metadata)."
+        f"ingest self-check OK: parsed {len(meta)} metadata fields, "
+        f"created {len(chunks)} chunks (each keeps doc_id + metadata)."
     )
     return 0
 

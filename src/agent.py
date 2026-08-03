@@ -19,14 +19,21 @@ class KnowledgeBaseAgent:
 
     def answer(self, question: str, top_k: int = 3) -> str:
         results = self.store.search(question, top_k=top_k)
+        if not results:
+            return "Không đủ thông tin: cơ sở tri thức hiện không có ngữ cảnh phù hợp."
+
         context = "\n\n".join(
-            f"[Nguồn {index}]\n{result['content']}"
+            (
+                f"[Nguồn {index}: "
+                f"{result['metadata'].get('doc_id') or result['metadata'].get('source') or result['id']}]\n"
+                f"{result['content']}"
+            )
             for index, result in enumerate(results, start=1)
         )
         prompt = (
             "Hãy trả lời câu hỏi chỉ dựa trên ngữ cảnh được cung cấp. "
             "Nếu ngữ cảnh không chứa câu trả lời, hãy nói rằng không đủ thông tin.\n\n"
-            f"Ngữ cảnh:\n{context or '[Không tìm thấy ngữ cảnh phù hợp]'}\n\n"
+            f"Ngữ cảnh:\n{context}\n\n"
             f"Câu hỏi: {question}\n"
             "Trả lời:"
         )
