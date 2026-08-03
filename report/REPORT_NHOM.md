@@ -138,6 +138,57 @@ môi trường tải được mô hình.
 
 ## 4. Demo và bài học nhóm (5 điểm)
 
+### Phân tích lỗi (Bài tập 3.5)
+
+**Câu hỏi gây lỗi:** "If a graduate student borrows a piece of equipment and
+it becomes seriously broken and unrepairable, how many overdue days before it
+counts as lost, and does the borrower pay a replacement fee?" — một câu hỏi
+ghép (compound) diễn đạt lại (paraphrase) hai sự kiện nằm ở hai tài liệu khác
+nhau: ngưỡng số ngày quá hạn (`undergraduate-library-services`,
+`library-access-services-policy`) và việc có phải trả phí thay thế hay không
+(`library-fines-damages`).
+
+**Kỳ vọng:** chunk chứa câu "Items overdue for more than 5 days are
+considered lost; users must pay for replacements." (hoặc bản tương đương
+trong `undergraduate-library-services`) phải nằm trong top-3.
+
+**Kết quả thực đo** (tái lập bằng `scripts/failure_case_equipment_loss.py`,
+`LexicalHashEmbedder`, `chunk_size=1200`, toàn bộ 8 tài liệu):
+
+| Chiến lược | Top-1 | Top-2 | Top-3 | Hạng thực của chunk đúng |
+|---|---|---|---:|---:|
+| HeadingAware (Minh) | `library-fines-damages#1` (Minor damage) | `library-access-services-policy#19` (bảng phí hư hỏng) | `library-faq#10` (trùng lặp Minor damage) | #4 (ngoài top-3) |
+| Recursive (Huy) | `library-faq#2` (phạt trả sách trễ) | `library-fines-damages#0` (đoạn mở đầu phí) | `library-access-services-policy#6` (bảng mô tả hư hỏng) | #5 (ngoài top-3) |
+
+Cả hai chiến lược đều **thất bại**: agent (`KnowledgeBaseAgent.answer`, trả
+lời trích xuất từ top-1) trả về đoạn nói về phân loại phí hư hỏng nhẹ/nặng
+hoặc phạt trả sách trễ — không câu nào nêu con số "5 ngày" mà câu hỏi cần.
+
+**Nguyên nhân:**
+- **Câu hỏi ghép, thông tin nằm rải ở 2 tài liệu khác nhau** ("bao nhiêu ngày
+  quá hạn" ở `library-access-services-policy`/`undergraduate-library-services`,
+  "có phải trả phí không" ở `library-fines-damages`) nên không chunk đơn lẻ
+  nào trả lời trọn vẹn, và top-3 không đủ đa dạng để phủ cả hai tài liệu.
+- **Nhiễu từ vựng (lexical noise):** `LexicalHashEmbedder` cho điểm theo trùng
+  từ; các từ "broken", "unrepairable", "replacement fee" trong câu hỏi trùng
+  mạnh với đoạn phân loại hư hỏng nhẹ/nặng hơn là với đoạn nêu ngưỡng "5 ngày"
+  (đoạn này dùng từ "equipment loans", "due time", "overdue for more than 5
+  days" — ít trùng từ với câu hỏi hơn dù mới là bằng chứng đúng).
+- **Nội dung trùng lặp giữa tài liệu** (`library-faq` lặp lại gần như nguyên
+  văn đoạn phí hư hỏng của `library-fines-damages`) chiếm thêm 1 vị trí trong
+  top-3, đẩy chunk đúng ra ngoài.
+
+**Đề xuất cải thiện:**
+1. Thêm bước rerank hoặc mở rộng `top_k` rồi lọc theo `category` (`fines-damages`
+   *và* `borrowing`) khi câu hỏi nhắc tới cả hai loại thông tin.
+2. Khử trùng lặp nội dung FAQ với trang chính sách trước khi ingest (giữ một
+   bản duy nhất hoặc gắn `metadata` `canonical=false` để hạ ưu tiên).
+3. Với câu hỏi ghép, cân nhắc truy vấn nhiều lần (query decomposition) — tách
+   "ngưỡng ngày quá hạn" và "có phải trả phí" thành hai truy vấn con rồi gộp
+   ngữ cảnh, thay vì một lần tìm kiếm `top_k=3`.
+
+Script tái lập: `scripts/failure_case_equipment_loss.py`.
+
 ### Nội dung đã chuẩn bị để demo
 
 1. Chạy `python bench.py --provider local` và mở kết quả JSON.
@@ -164,5 +215,5 @@ môi trường tải được mô hình.
 | Chất lượng bộ tài liệu | 10 / 10 |
 | Thiết kế chiến lược | Đã so sánh Minh và Huy; chờ thành viên còn lại nếu có |
 | Chất lượng truy xuất | Minh 10/10, Huy 10/10 trên lexical; local đang chờ môi trường |
-| Demo | Chưa diễn ra |
+| Demo | Phân tích lỗi (3.5) và kịch bản demo đã chuẩn bị; buổi demo thực tế chưa diễn ra |
 | **Tổng phần nhóm** | **Chưa chốt — cần dữ liệu và hoạt động của cả nhóm** |
