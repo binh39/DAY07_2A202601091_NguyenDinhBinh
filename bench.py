@@ -9,7 +9,13 @@ from pathlib import Path
 
 from ingest import build_knowledge_base, load_documents
 from src.agent import KnowledgeBaseAgent
-from src.chunking import ChunkingStrategyComparator, HeadingAwareChunker
+from src.chunking import (
+    ChunkingStrategyComparator,
+    FixedSizeChunker,
+    HeadingAwareChunker,
+    RecursiveChunker,
+    SentenceChunker,
+)
 from src.embeddings import (
     LOCAL_EMBEDDING_MODEL,
     LexicalHashEmbedder,
@@ -127,12 +133,29 @@ def baseline() -> list[dict]:
     return rows
 
 
-def run(provider: str) -> dict:
+def select_chunker(strategy: str, chunk_size: int):
+    if strategy == "heading":
+        return HeadingAwareChunker(chunk_size=chunk_size), f"HeadingAwareChunker(chunk_size={chunk_size})"
+    if strategy == "recursive":
+        return RecursiveChunker(chunk_size=chunk_size), f"RecursiveChunker(chunk_size={chunk_size})"
+    if strategy == "fixed":
+        overlap = max(0, min(100, chunk_size // 5))
+        return FixedSizeChunker(chunk_size=chunk_size, overlap=overlap), (
+            f"FixedSizeChunker(chunk_size={chunk_size}, overlap={overlap})"
+        )
+    max_sentences = max(1, chunk_size)
+    return SentenceChunker(max_sentences_per_chunk=max_sentences), (
+        f"SentenceChunker(max_sentences_per_chunk={max_sentences})"
+    )
+
+
+def run(provider: str, strategy: str = "heading", chunk_size: int = 1200) -> dict:
     embedder, backend = select_embedder(provider)
+    chunker, chunker_name = select_chunker(strategy, chunk_size)
     store = build_knowledge_base(
         DATA_DIR,
         embedding_fn=embedder,
-        chunker=HeadingAwareChunker(chunk_size=1200),
+        chunker=chunker,
         collection_name="vinuni_library_f1",
     )
     agent = KnowledgeBaseAgent(store, llm_fn=extractive_llm)
@@ -174,7 +197,7 @@ def run(provider: str) -> dict:
     return {
         "corpus": str(DATA_DIR),
         "document_count": len(load_documents(DATA_DIR)),
-        "chunker": "HeadingAwareChunker(chunk_size=1200)",
+        "chunker": chunker_name,
         "embedding_backend": backend,
         "chunk_count": store.get_collection_size(),
         "baseline": baseline(),
@@ -187,9 +210,20 @@ def run(provider: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--provider", choices=["local", "lexical", "mock"], default="local")
+    parser.add_argument(
+        "--chunker",
+        choices=["heading", "recursive", "fixed", "sentence"],
+        default="heading",
+    )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=1200,
+        help="Character limit, except for sentence chunking where it is sentences per chunk.",
+    )
     parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
     args = parser.parse_args()
-    result = run(args.provider)
+    result = run(args.provider, strategy=args.chunker, chunk_size=args.chunk_size)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({

@@ -2,12 +2,13 @@
 
 **Nhóm:** F1  
 **Đề tài:** Dịch vụ và quy định Thư viện VinUniversity  
-**Thành viên đã xác nhận:** Phạm Đình Minh — 2A202601979  
+**Thành viên đã xác nhận:** Phạm Đình Minh — 2A202601979; Đổng Đại Huy — 2A202601901
+
 **Các thành viên khác:** Chờ nhóm bổ sung họ tên, MSSV và kết quả chiến lược riêng  
 **Ngày cập nhật:** 03/08/2026
 
-> Báo cáo này đã hoàn thành toàn bộ phần dữ liệu, benchmark chung và kết quả cá
-> nhân của Phạm Đình Minh. Các mục cần kết quả thật của thành viên khác hoặc buổi
+> Báo cáo này đã hoàn thành phần dữ liệu, benchmark chung và kết quả offline của
+> Phạm Đình Minh, Đổng Đại Huy. Các mục cần kết quả thật của thành viên khác hoặc buổi
 > demo được đánh dấu rõ, không dùng dữ liệu giả để thay thế.
 
 ## 1. Lựa chọn tài liệu (10 điểm)
@@ -77,6 +78,16 @@ File nguồn chi tiết: `data/vinuni_library/sources.csv`.
 - **Kết quả:** 8 tài liệu tạo 68 chunks. Mã nằm trong `src/chunking.py`; quy trình
   benchmark tái lập nằm trong `bench.py`.
 
+### Chiến lược của Đổng Đại Huy
+
+- **Loại:** `RecursiveChunker(chunk_size=1200)`.
+- **Cách làm:** thử lần lượt ranh giới đoạn, dòng, câu, từ và cuối cùng là ký tự;
+  các phần nhỏ được ghép tới gần giới hạn 1200 ký tự.
+- **Lý do:** tạo đối chứng không phụ thuộc Markdown heading, giảm số vector cần
+  lưu và kiểm tra xem ranh giới tự nhiên có đủ giữ thông tin chính sách hay không.
+- **Kết quả offline:** 8 tài liệu tạo 29 chunks; 5/5 query có evidence ở top-1
+  và đạt 10/10 với cùng `LexicalHashEmbedder` dùng để so sánh công bằng.
+
 ### Các thành viên khác và so sánh trong nhóm
 
 Chờ các thành viên F1 bổ sung chiến lược riêng và chạy đúng `bench.py`/5 câu hỏi
@@ -85,8 +96,14 @@ nhất của cả nhóm trước khi có các kết quả này.
 
 | Thành viên | Chiến lược | Điểm retrieval | Điểm mạnh | Điểm yếu |
 |---|---|---:|---|---|
-| Phạm Đình Minh | HeadingAware, 1200 | `_BENCHMARK_SCORE_` / 10 | Giữ cấu trúc và nguồn mục | Chunk dài hơn; phụ thuộc heading sạch |
+| Phạm Đình Minh | HeadingAware, 1200 | 10 / 10 (lexical) | Giữ heading trong mọi chunk con; câu hỏi nhiều điều kiện vẫn trọn nghĩa | 68 chunks; phụ thuộc heading sạch |
+| Đổng Đại Huy | Recursive, 1200 | 10 / 10 (lexical) | Chỉ 29 chunks; dùng được cả văn bản không có heading | Không lặp heading nên ít ngữ cảnh cấu trúc hơn |
 | Thành viên khác | Chờ bổ sung | — | — | — |
+
+Trên cùng backend lexical, hai chiến lược cùng đạt 10/10. Recursive cần ít hơn
+39 chunks, cho thấy corpus sạch có thể truy xuất tốt mà không cần lặp heading;
+HeadingAware vẫn có ưu thế về khả năng tự giải thích và giữ tên mục khi section
+dài bị chia nhỏ.
 
 ## 3. Bộ câu hỏi đánh giá và chất lượng truy xuất (10 điểm)
 
@@ -98,22 +115,26 @@ nhất của cả nhóm trước khi có các kết quả này.
 | 4 | What happens when borrowed library equipment is overdue for more than five days? | It is considered lost; replacement must be paid. | library-access-services-policy |
 | 5 | How should faculty place materials on Course Reserve, and how early should they submit the request? | Use the reserve request form at least 8 weeks before the course. | library-course-reserve |
 
-Câu 1 bắt buộc dùng `metadata_filter={"audience": "student"}` trong benchmark.
-Bộ lọc loại tài liệu dành riêng cho faculty và giảm khả năng trộn quyền mượn của
-hai nhóm. Bốn câu còn lại tìm trên toàn corpus để đánh giá retrieval ngữ nghĩa.
+Câu 1 bắt buộc dùng `metadata_filter={"audience": "student"}` trong benchmark;
+câu 3 dùng cùng bộ lọc vì gold answer nằm trong hướng dẫn undergraduate. Bộ lọc
+loại tài liệu dành riêng cho faculty và giảm khả năng trộn quyền mượn của hai
+nhóm. Ba câu còn lại tìm trên toàn corpus để đánh giá retrieval ngữ nghĩa.
 
 ### Kết quả của chiến lược Phạm Đình Minh
 
 | # | Chunk liên quan trong top-3? | Hạng liên quan đầu tiên | Điểm | Ghi chú |
 |---|---|---:|---:|---|
-| 1 | `_Q1_TOP3_` | `_Q1_RANK_` | `_Q1_POINTS_` | Có metadata filter audience=student |
-| 2 | `_Q2_TOP3_` | `_Q2_RANK_` | `_Q2_POINTS_` | Kiểm tra đồng thời bốn giới hạn |
-| 3 | `_Q3_TOP3_` | `_Q3_RANK_` | `_Q3_POINTS_` | Lọc audience=student; hướng dẫn undergraduate |
-| 4 | `_Q4_TOP3_` | `_Q4_RANK_` | `_Q4_POINTS_` | Điều kiện và hậu quả phải cùng có |
-| 5 | `_Q5_TOP3_` | `_Q5_RANK_` | `_Q5_POINTS_` | Thủ tục Course Reserve |
+| 1 | Có | 1 | 2 | Có metadata filter audience=student |
+| 2 | Có | 1 | 2 | Kiểm tra đồng thời bốn giới hạn |
+| 3 | Có | 1 | 2 | Lọc audience=student; hướng dẫn undergraduate |
+| 4 | Có | 1 | 2 | Điều kiện và hậu quả cùng có trong top-1 |
+| 5 | Có | 1 | 2 | Thủ tục Course Reserve |
 
-Kết quả máy đầy đủ, gồm score, doc_id, chunk index, preview và evidence answer,
-được lưu tại `report/benchmark_results.json`.
+Kết quả máy offline đầy đủ của Minh và Huy lần lượt nằm tại
+`report/benchmark_results_lexical.json` và
+`report/benchmark_results_huy_lexical.json`. Các file gồm score, doc_id, chunk
+index, preview và evidence answer. Kết quả multilingual local cần chạy lại khi
+môi trường tải được mô hình.
 
 ## 4. Demo và bài học nhóm (5 điểm)
 
@@ -141,7 +162,7 @@ Kết quả máy đầy đủ, gồm score, doc_id, chunk index, preview và evi
 | Tiêu chí | Tự đánh giá |
 |---|---:|
 | Chất lượng bộ tài liệu | 10 / 10 |
-| Thiết kế chiến lược | Chờ so sánh với thành viên khác |
-| Chất lượng truy xuất | `_BENCHMARK_SCORE_` / 10 cho chiến lược Minh; chờ tổng hợp nhóm |
+| Thiết kế chiến lược | Đã so sánh Minh và Huy; chờ thành viên còn lại nếu có |
+| Chất lượng truy xuất | Minh 10/10, Huy 10/10 trên lexical; local đang chờ môi trường |
 | Demo | Chưa diễn ra |
 | **Tổng phần nhóm** | **Chưa chốt — cần dữ liệu và hoạt động của cả nhóm** |

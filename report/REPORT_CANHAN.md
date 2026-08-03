@@ -1,152 +1,153 @@
 # Báo Cáo Cá Nhân — Lab 7: Embedding & Vector Store
 
-**Họ tên:** Phạm Đình Minh
+**Họ tên:** Đổng Đại Huy
 
-**MSSV:** 2A202601979
+**MSSV:** 2A202601901
 
 **Nhóm:** F1
 
 **Ngày:** 03/08/2026
 
-> **Nộp 1 bản / sinh viên.** Phần nhóm (lựa chọn tài liệu, thiết kế chiến lược, bộ câu hỏi đánh giá, demo) nộp chung 1 bản trong `REPORT_NHOM.md`. Chi tiết thang điểm: `docs/SCORING.md`.
-
-**Tổng điểm phần cá nhân: 60** = Khởi động (5) + Hướng tiếp cận (10) + Hoàn thiện code (30) + Dự đoán độ tương tự (5) + Kết quả truy xuất của tôi (10).
-
----
-
 ## 1. Khởi động (Warm-up) — Cá nhân (5 điểm)
 
-### Độ tương tự Cosine (Cosine Similarity) (Bài tập 1.1)
+### Độ tương tự Cosine (Cosine Similarity)
 
-**Độ tương tự cosine cao (High cosine similarity) nghĩa là gì?**
-> Độ tương tự cosine cao nghĩa là hai vector embedding có hướng gần nhau, vì vậy hai đoạn văn bản thường biểu đạt nội dung hoặc ý nghĩa gần nhau dù không nhất thiết dùng đúng các từ giống nhau.
+Độ tương tự cosine cao nghĩa là hai vector embedding có hướng gần nhau, vì vậy
+hai đoạn văn bản thường biểu đạt nội dung hoặc ý nghĩa gần nhau dù cách dùng từ
+có thể khác nhau.
 
-**Ví dụ có độ tương tự CAO:**
-- Câu A: Sinh viên có thể gia hạn thời gian mượn sách tại thư viện.
-- Câu B: Người học được phép kéo dài thời hạn mượn tài liệu thư viện.
-- Tại sao tương đồng: Hai câu dùng từ khác nhau nhưng cùng nói về việc gia hạn tài liệu đã mượn.
+**Ví dụ có độ tương tự cao:**
 
-**Ví dụ có độ tương tự THẤP:**
-- Câu A: Sinh viên phải đóng học phí trước ngày hết hạn.
+- Câu A: Sinh viên có thể mượn ba tài liệu thư viện trong hai tuần.
+- Câu B: Người học được phép giữ ba cuốn sách đã mượn trong thời hạn 14 ngày.
+- Hai câu cùng nói về số lượng và thời hạn mượn tài liệu của sinh viên.
+
+**Ví dụ có độ tương tự thấp:**
+
+- Câu A: Thiết bị thư viện quá hạn hơn năm ngày được xem là đã mất.
 - Câu B: Cây xanh cần ánh sáng để quang hợp.
-- Tại sao khác: Hai câu thuộc hai chủ đề và miền kiến thức hoàn toàn khác nhau.
+- Hai câu thuộc hai chủ đề hoàn toàn khác nhau và không chia sẻ cùng ý định.
 
-**Tại sao độ tương tự cosine (cosine similarity) được ưu tiên hơn khoảng cách Euclid (Euclidean distance) cho text embeddings?**
-> Cosine similarity tập trung vào hướng của vector, tức là mẫu biểu diễn ngữ nghĩa, và ít bị ảnh hưởng bởi độ lớn của vector. Khoảng cách Euclid phụ thuộc nhiều vào độ lớn nên hai embedding cùng hướng nhưng khác norm vẫn có thể bị xem là xa nhau.
+Cosine similarity tập trung vào hướng của vector, tức mẫu biểu diễn ngữ nghĩa,
+và ít bị ảnh hưởng bởi độ lớn của vector. Khoảng cách Euclid phụ thuộc cả độ lớn,
+nên hai embedding cùng hướng nhưng khác norm vẫn có thể bị xem là xa nhau.
 
-### Bài toán tính toán Chunking (Bài tập 1.2)
+### Bài toán tính toán Chunking
 
-**Tài liệu 10,000 ký tự, chunk_size=500, overlap=50. Bao nhiêu chunks?**
-> Phép tính: `ceil((10.000 - 50) / (500 - 50)) = ceil(9.950 / 450) = ceil(22,11) = 23`.
->
-> Đáp án: **23 chunks**.
+Với `chunk_size=500`, `overlap=50`, bước trượt là `450` ký tự:
 
-**Nếu độ chồng chéo (overlap) tăng lên 100, số lượng chunk thay đổi thế nào? Tại sao muốn độ chồng chéo nhiều hơn?**
-> Khi overlap tăng lên 100, số chunk là `ceil((10.000 - 100) / (500 - 100)) = ceil(24,75) = 25`, tức tăng từ 23 lên 25. Overlap lớn hơn giúp bảo toàn ngữ cảnh ở ranh giới giữa hai chunk, nhưng làm tăng dữ liệu lặp, số embedding và chi phí truy xuất.
+`ceil((10.000 - 50) / (500 - 50)) = ceil(9.950 / 450) = 23 chunks`.
 
----
+Khi tăng overlap lên 100, bước trượt còn 400 ký tự và số chunk là
+`ceil((10.000 - 100) / (500 - 100)) = ceil(24,75) = 25 chunks`. Overlap lớn
+hơn giúp giữ ngữ cảnh nằm ở ranh giới hai chunk, đổi lại có nhiều nội dung lặp,
+nhiều embedding hơn và chi phí truy xuất cao hơn.
 
 ## 2. Hướng tiếp cận của tôi (My Approach) — Cá nhân (10 điểm)
 
-Giải thích cách tiếp cận của bạn khi lập trình (implement) các phần chính trong gói `src`.
+### Các hàm chia nhỏ
 
-### Các hàm chia nhỏ (Chunking Functions)
+**`SentenceChunker.chunk`:** Tôi dùng regex
+`(?<=[.!?])(?:[ \t]+|\n+)` để tách tại khoảng trắng hoặc xuống dòng sau dấu kết
+thúc câu, nhờ đó dấu câu được giữ ở câu phía trước. Text rỗng trả danh sách rỗng;
+các phần chỉ chứa khoảng trắng bị loại và số câu mỗi chunk luôn ít nhất là một.
 
-**`SentenceChunker.chunk`** — hướng tiếp cận:
-> Tôi dùng regex `(?<=[.!?])(?:[ \t]+|\n+)` để tách tại khoảng trắng hoặc xuống dòng đứng sau dấu kết thúc câu, nhờ đó dấu câu vẫn được giữ trong câu phía trước. Sau khi tách, từng câu được `strip()`, phần rỗng bị loại bỏ và các câu được gom theo `max_sentences_per_chunk`; text rỗng trả về danh sách rỗng.
-
-**`RecursiveChunker.chunk` / `_split`** — hướng tiếp cận:
-> Thuật toán thử lần lượt các separator từ ranh giới tự nhiên lớn đến nhỏ: đoạn, dòng, câu, từ rồi ký tự. Nếu một phần còn dài, `_split` tiếp tục xử lý bằng separator ưu tiên thấp hơn và đồng thời gom các phần nhỏ tới gần `chunk_size`. Base case là text đã không vượt giới hạn; nếu hết separator hoặc gặp separator rỗng thì cắt cố định theo `chunk_size`, bảo đảm đệ quy luôn kết thúc.
+**`RecursiveChunker.chunk` / `_split`:** Thuật toán thử lần lượt ranh giới đoạn,
+dòng, câu, từ rồi ký tự. Các phần nhỏ được ghép đến gần `chunk_size`, còn phần
+quá dài được xử lý tiếp bằng separator ưu tiên thấp hơn. Base case là text đã
+không vượt giới hạn; nếu hết separator thì cắt cố định để đệ quy luôn kết thúc.
 
 ### Lớp EmbeddingStore
 
-**`add_documents` + `search`** — hướng tiếp cận:
-> `add_documents` chuyển mỗi `Document` thành một record gồm ID duy nhất, content, bản sao metadata và embedding; `doc_id` được bổ sung nếu metadata chưa có. `search` tạo embedding của query đúng một lần, tính dot product với embedding của từng record, sắp xếp điểm giảm dần và trả tối đa `top_k` kết quả.
+**`add_documents` + `search`:** Mỗi `Document` được chuyển thành record gồm ID,
+content, bản sao metadata và embedding; `doc_id` được bổ sung nếu chưa có.
+`search` chỉ tạo embedding query một lần, tính tích vô hướng với các embedding đã
+chuẩn hóa, sắp điểm giảm dần và trả tối đa `top_k` kết quả.
 
-**`search_with_filter` + `delete_document`** — hướng tiếp cận:
-> `search_with_filter` lọc record trước khi xếp hạng và yêu cầu mọi cặp key/value trong bộ lọc đều khớp metadata. Sau đó hàm dùng chung `_search_records` với search thường. `delete_document` tạo lại danh sách store sau khi loại toàn bộ record có `metadata['doc_id']` tương ứng và trả `True` nếu kích thước store giảm.
+**`search_with_filter` + `delete_document`:** Metadata được lọc trước khi tính và
+xếp hạng similarity, với tất cả cặp key/value trong bộ lọc đều phải khớp.
+`delete_document` loại mọi chunk có cùng `metadata['doc_id']` và trả `True` khi
+kích thước store thực sự giảm.
 
 ### Tác tử KnowledgeBaseAgent
 
-**`answer`** — hướng tiếp cận:
-> `answer` lấy top-k chunk từ store rồi đánh số `[1]`, `[2]`, kèm `doc_id`, nguồn và nội dung để có thể truy vết. Prompt gồm chỉ dẫn chỉ sử dụng context, phần context, câu hỏi và nhãn `Answer:`; nếu store không có kết quả, agent trả thông báo thiếu ngữ cảnh thay vì gọi LLM.
+`answer` truy xuất top-k chunk, đánh số nguồn `[1]`, `[2]` và đưa `doc_id`, URL
+cùng nội dung vào Context. Prompt yêu cầu chỉ trả lời từ Context và nói rõ khi
+thiếu bằng chứng; nếu store không trả kết quả, agent báo thiếu ngữ cảnh mà không
+gọi hàm LLM.
 
----
+### Chiến lược retrieval cá nhân
+
+Tôi dùng `RecursiveChunker(chunk_size=1200)`, khác với chiến lược
+`HeadingAwareChunker(chunk_size=1200)` của Phạm Đình Minh. Mức 1200 ký tự ưu tiên
+ranh giới tự nhiên và giảm số chunk phải tìm kiếm, nhưng không lặp lại heading ở
+mọi chunk nên có thể mất tín hiệu tên mục khi một section bị chia nhỏ.
 
 ## 3. Hoàn thiện code (Core Implementation) — Cá nhân (30 điểm)
 
-Vượt qua bộ kiểm thử là điều kiện tính điểm phần này.
-
-### Kết Quả Kiểm Thử (Test Results)
-
-```
+```text
 $ python -m pytest tests -v
-============================= test session starts =============================
-platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0
 collected 42 items
-
 tests/test_solution.py ..........................................       [100%]
-
-============================= 42 passed in 0.09s ==============================
+42 passed
 ```
 
-**Số lượng bài test vượt qua (pass):** 42 / 42
-
----
+**Số lượng bài test vượt qua:** 42 / 42.
 
 ## 4. Dự đoán độ tương tự (Similarity Predictions) — Cá nhân (5 điểm)
 
+Các điểm dưới đây được tính bằng `LexicalHashEmbedder` và cosine similarity. Đây
+là backend kiểm tra offline có ý nghĩa từ vựng, nhưng không thay thế mô hình
+embedding ngữ nghĩa đa ngữ dùng cho benchmark chính thức.
+
 | Cặp | Câu A | Câu B | Dự đoán | Điểm thực tế | Đúng? |
-|------|-----------|-----------|---------|--------------|-------|
-| 1 | Sinh viên đăng ký học phần trên cổng học vụ. | Người học chọn môn học qua hệ thống đào tạo. | Cao | 0,155293 | Có — cao nhất trong 5 cặp |
-| 2 | Thư viện cho phép sinh viên gia hạn tài liệu. | Sinh viên có thể kéo dài thời gian mượn sách. | Cao | -0,060855 | Không |
-| 3 | Học phí phải được thanh toán trước hạn. | Cây xanh cần ánh sáng để quang hợp. | Thấp | -0,052795 | Có |
-| 4 | Sinh viên cần kiểm tra môn tiên quyết trước khi đăng ký. | Đăng ký học phần có thể yêu cầu điều kiện tiên quyết. | Cao | -0,004012 | Không |
-| 5 | Ký túc xá có giờ đóng cửa. | Thư viện cung cấp không gian học tập. | Thấp | -0,006825 | Có |
+|---|---|---|---|---:|---|
+| 1 | Undergraduate students may borrow three library items for two weeks. | Students can check out three items from the library for a two-week period. | Cao | 0,174955 | Có |
+| 2 | A room may be booked for at most two hours per session. | Each study-room reservation is limited to two hours. | Cao | 0,237931 | Có |
+| 3 | Requested books are held for pickup for two days. | Reserved library items remain available for collection for forty-eight hours. | Cao | 0,000000 | Không |
+| 4 | Overdue equipment is considered lost after more than five days. | Plants need sunlight and water to grow. | Thấp | 0,000000 | Có |
+| 5 | Faculty should submit the Course Reserve form eight weeks early. | The library opens study rooms for group discussion. | Thấp | 0,000000 | Có |
 
-**Kết quả nào bất ngờ nhất? Điều này nói gì về cách embeddings biểu diễn ý nghĩa?**
-> Cặp 2 và cặp 4 bất ngờ nhất vì hai câu gần như đồng nghĩa nhưng điểm lại xấp xỉ 0 hoặc âm. Các điểm trên được tính bằng `MockEmbedder`, vốn tạo vector xác định từ toàn bộ chuỗi nhưng không học ngữ nghĩa; vì vậy nó phù hợp để kiểm tra luồng code chứ không phù hợp để kết luận chất lượng biểu diễn tiếng Việt. Khi benchmark chính thức, nhóm nên dùng cùng một local multilingual embedder để so sánh có ý nghĩa.
-
----
+Cặp 3 bất ngờ nhất: hai câu gần như đồng nghĩa nhưng không có unigram/bigram nội
+dung chung nên lexical hashing cho điểm 0. Điều này cho thấy trùng từ không đủ để
+biểu diễn ý nghĩa; một mô hình embedding đã huấn luyện có thể đặt các cách diễn
+đạt đồng nghĩa gần nhau hơn trong không gian vector.
 
 ## 5. Kết quả truy xuất của tôi (Competition Results) — Cá nhân (10 điểm)
 
-Tôi chạy cùng 5 câu hỏi chuẩn ghi trong `REPORT_NHOM.md` bằng
-`HeadingAwareChunker(chunk_size=1200)` và mô hình
-`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. Bộ dữ liệu gồm
-8 tài liệu VinUni Library đã làm sạch, tạo 68 chunk. Câu 1 dùng bộ lọc
-`audience=student`; các câu còn lại tìm trên toàn bộ corpus.
+Tôi chạy đúng 5 câu hỏi chung trên 8 tài liệu đã làm sạch bằng
+`RecursiveChunker(chunk_size=1200)`. Chiến lược tạo 29 chunks; câu 1 và câu 3 dùng
+`metadata_filter={"audience": "student"}` để tránh lẫn tài liệu faculty. Kết quả
+offline có thể tái lập từ `report/benchmark_results_huy_lexical.json`.
 
-| # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
-|---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Undergraduate: số item, thời hạn, số lần gia hạn? | `_Q1_TOP1_` | `_Q1_SCORE_` | `_Q1_RELEVANT_` | 3 items, 2 weeks, gia hạn một lần trong 1 tuần |
-| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên? | `_Q2_TOP1_` | `_Q2_SCORE_` | `_Q2_RELEVANT_` | Đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
-| 3 | Tài liệu được giữ để nhận trong bao lâu? | `_Q3_TOP1_` | `_Q3_SCORE_` | `_Q3_RELEVANT_` | Giữ 2 ngày, sau đó yêu cầu bị hủy |
-| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | `_Q4_TOP1_` | `_Q4_SCORE_` | `_Q4_RELEVANT_` | Được xem là mất và phải trả chi phí thay thế |
-| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | `_Q5_TOP1_` | `_Q5_SCORE_` | `_Q5_RELEVANT_` | Gửi reserve request form ít nhất 8 tuần trước khóa học |
+| # | Câu hỏi | Top-1 chunk truy xuất được | Score | Relevant | Câu trả lời agent |
+|---|---|---|---:|---|---|
+| 1 | Undergraduate được mượn bao nhiêu item, trong bao lâu và gia hạn thế nào? | Quyền mượn undergraduate: 3 items, 2 tuần, gia hạn một lần thêm 1 tuần | 0,135956 | Có, hạng 1 | 3 items; 2 weeks; renew once for 1 week |
+| 2 | Các giới hạn đặt phòng theo phiên, ngày, tuần và thời điểm đặt? | Quy định đặt phòng học nhóm | 0,301685 | Có, hạng 1 | Cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
+| 3 | Tài liệu được yêu cầu được giữ để nhận trong bao lâu? | Hướng dẫn request và pickup của undergraduate | 0,181893 | Có, hạng 1 | Giữ trong 2 ngày |
+| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | Đoạn quy định thiết bị và hậu quả quá hạn | 0,235114 | Có, hạng 1 | Được xem là mất và người mượn phải trả chi phí thay thế |
+| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | Reserve request form và hạn nộp | 0,211531 | Có, hạng 1 | Nộp reserve request form ít nhất 8 tuần trước khóa học |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** `_TOP3_SUCCESSES_` / 5  
-**Điểm retrieval theo rubric:** `_BENCHMARK_SCORE_` / 10.
+**Số câu có chunk liên quan trong top-3:** 5 / 5.
 
-Kết quả đầy đủ có thể tái lập bằng `python bench.py --provider local` và được
-lưu trong `report/benchmark_results.json`. Agent dùng câu trả lời trích xuất
-offline: chỉ chọn câu từ context đã retrieve và gắn chỉ số nguồn, không phát
-sinh thêm sự kiện khi máy không có API key.
+**Điểm retrieval theo rubric:** 10 / 10.
 
-**Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> Chưa thể điền trung thực vì buổi demo chưa diễn ra và chưa nhận kết quả từ các
-> thành viên khác. Sau buổi demo, tôi sẽ bổ sung 2–3 câu về một chiến lược thực tế
-> đã quan sát, thay vì dự đoán trước nội dung của người khác.
+So với HeadingAware, Recursive tạo ít chunk hơn (29 so với 68) và vẫn đưa đúng
+evidence của cả 5 câu lên hạng 1. HeadingAware cung cấp ngữ cảnh tên mục ổn định
+hơn, còn Recursive 1200 hiệu quả hơn về số vector trên corpus đã được làm sạch;
+kết quả có thể thay đổi với tài liệu ít ranh giới tự nhiên hơn.
 
----
+**Điều hay nhất học được qua demo:** Chưa bổ sung vì chưa có thông tin xác nhận
+về buổi demo. Nội dung này sẽ được cập nhật bằng quan sát thực tế sau hoạt động
+nhóm, không suy đoán trước kết quả của thành viên khác.
 
-## Tự Đánh Giá (Phần Cá Nhân)
+## Tự đánh giá
 
 | Tiêu chí | Điểm tự đánh giá |
-|----------|-------------------|
-| Khởi động (Warm-up) | 5 / 5 |
-| Hướng tiếp cận của tôi (My Approach) | 10 / 10 |
-| Hoàn thiện code (Core Implementation — tests) | 30 / 30 |
-| Dự đoán độ tương tự (Similarity Predictions) | 5 / 5 |
-| Kết quả truy xuất của tôi (Competition Results) | `_BENCHMARK_SCORE_` / 10 |
-| **Tổng phần cá nhân (trước phản hồi demo)** | **`_PERSONAL_TOTAL_` / 60** |
+|---|---:|
+| Khởi động | 5 / 5 |
+| Hướng tiếp cận | 10 / 10 |
+| Hoàn thiện code | 30 / 30 |
+| Dự đoán độ tương tự | 5 / 5 |
+| Kết quả truy xuất | 10 / 10 |
+| **Tổng phần cá nhân trước phản hồi demo** | **60 / 60** |
