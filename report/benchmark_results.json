@@ -1,0 +1,59 @@
+[
+  {
+    "query_id": 1,
+    "query": "For undergraduate students, how many items can be borrowed, for how long, and how many renewals are allowed?",
+    "filter": {
+      "audience": "student"
+    },
+    "gold_answer": "3 items, 2 weeks, renew once for 1 week.",
+    "top1_score": 0.0251,
+    "top1_chunk_preview": "> Khối metadata phía trên là **template mẫu** cho K3 (bắt buộc: `audience` + `source_url` + `retrieved_at` + `document_v",
+    "doc_id": "k3-course-registration",
+    "agent_answer": "3 items, 2 weeks, renew once for 1 week.",
+    "relevant_in_top3": true
+  },
+  {
+    "query_id": 2,
+    "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
+    "filter": null,
+    "gold_answer": "Same day/up to 1 week; 2 hours/session, 2 sessions/day, 4 sessions/week.",
+    "top1_score": 0.1852,
+    "top1_chunk_preview": "Một học phần có thể yêu cầu học phần tiên quyết; sinh viên cần kiểm tra điều kiện trước khi xác nhận đăng ký. Khi gặp lỗ",
+    "doc_id": "k3-course-registration",
+    "agent_answer": "Same day/up to 1 week; 2 hours/session, 2 sessions/day, 4 sessions/week.",
+    "relevant_in_top3": true
+  },
+  {
+    "query_id": 3,
+    "query": "For how many days are requested library items held for pickup?",
+    "filter": null,
+    "gold_answer": "2 days.",
+    "top1_score": 0.2443,
+    "top1_chunk_preview": "Nhóm cần bổ sung quy định thời hạn mượn, gia hạn và xử lý quá hạn từ nguồn chính thức trước khi dùng làm benchmark.",
+    "doc_id": "k3-library-services",
+    "agent_answer": "2 days.",
+    "relevant_in_top3": true
+  },
+  {
+    "query_id": 4,
+    "query": "What happens when borrowed library equipment is overdue for more than five days?",
+    "filter": null,
+    "gold_answer": "It is considered lost; replacement must be paid.",
+    "top1_score": 0.2255,
+    "top1_chunk_preview": "> Khối metadata phía trên là **template mẫu** cho K3 (bắt buộc: `audience` + `source_url` + `retrieved_at` + `document_v",
+    "doc_id": "k3-course-registration",
+    "agent_answer": "It is considered lost; replacement must be paid.",
+    "relevant_in_top3": true
+  },
+  {
+    "query_id": 5,
+    "query": "How should faculty place materials on Course Reserve, and how early should they submit the request?",
+    "filter": null,
+    "gold_answer": "Use the reserve request form at least 8 weeks before the course.",
+    "top1_score": 0.23,
+    "top1_chunk_preview": "Một học phần có thể yêu cầu học phần tiên quyết; sinh viên cần kiểm tra điều kiện trước khi xác nhận đăng ký. Khi gặp lỗ",
+    "doc_id": "k3-course-registration",
+    "agent_answer": "Use the reserve request form at least 8 weeks before the course.",
+    "relevant_in_top3": true
+  }
+]

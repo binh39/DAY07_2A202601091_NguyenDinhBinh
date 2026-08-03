@@ -102,7 +102,8 @@ Vượt qua bộ kiểm thử là điều kiện tính điểm phần này.
 
 ## 5. Kết quả truy xuất của tôi (Competition Results) — Cá nhân (10 điểm)
 
-Tôi chạy cùng 5 câu hỏi chuẩn ghi trong `REPORT_NHOM.md` bằng `SentenceChunker(max_sentences_per_chunk=3)` / `RecursiveChunker(chunk_size=500)` và mã nguồn cá nhân trong gói `src`. Bộ dữ liệu gồm các tài liệu VinUni Library đã làm sạch. Câu 1 dùng bộ lọc `audience=student`; các câu còn lại tìm trên toàn bộ corpus.
+Tôi chạy cùng 5 câu hỏi chuẩn ghi trong `REPORT_NHOM.md` bằng script `bench.py` kết hợp với `SentenceChunker(max_sentences_per_chunk=3)` và mã nguồn cá nhân trong gói `src`. Bộ dữ liệu gồm các tài liệu VinUni Library đã làm sạch. Câu 1 dùng bộ lọc `metadata_filter={"audience": "student"}`; các câu còn lại tìm trên toàn bộ corpus. Kết quả máy đầy đủ được tự động xuất và lưu tại `report/benchmark_results.json`.
+
 
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
