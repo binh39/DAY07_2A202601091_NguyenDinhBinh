@@ -161,6 +161,38 @@ class HeadingAwareChunker:
         return [chunk for chunk in chunks if chunk]
 
 
+class ParagraphChunker:
+    """Group complete Markdown paragraphs up to a target character size."""
+
+    def __init__(self, chunk_size: int = 800) -> None:
+        self.chunk_size = max(80, chunk_size)
+
+    def chunk(self, text: str) -> list[str]:
+        if not text.strip():
+            return []
+
+        paragraphs = [part.strip() for part in re.split(r"\n\s*\n", text) if part.strip()]
+        chunks: list[str] = []
+        buffer = ""
+        for paragraph in paragraphs:
+            if len(paragraph) > self.chunk_size:
+                if buffer:
+                    chunks.append(buffer)
+                    buffer = ""
+                chunks.extend(RecursiveChunker(chunk_size=self.chunk_size).chunk(paragraph))
+                continue
+
+            candidate = f"{buffer}\n\n{paragraph}" if buffer else paragraph
+            if len(candidate) <= self.chunk_size:
+                buffer = candidate
+            else:
+                chunks.append(buffer)
+                buffer = paragraph
+        if buffer:
+            chunks.append(buffer)
+        return chunks
+
+
 def _dot(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b))
 

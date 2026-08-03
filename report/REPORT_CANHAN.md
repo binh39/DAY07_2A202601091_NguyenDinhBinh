@@ -98,14 +98,19 @@ tests/test_solution.py ..........................................       [100%]
 
 | Cặp | Câu A | Câu B | Dự đoán | Điểm thực tế | Đúng? |
 |------|-----------|-----------|---------|--------------|-------|
-| 1 | Sinh viên đăng ký học phần trên cổng học vụ. | Người học chọn môn học qua hệ thống đào tạo. | Cao | 0,155293 | Có — cao nhất trong 5 cặp |
-| 2 | Thư viện cho phép sinh viên gia hạn tài liệu. | Sinh viên có thể kéo dài thời gian mượn sách. | Cao | -0,060855 | Không |
-| 3 | Học phí phải được thanh toán trước hạn. | Cây xanh cần ánh sáng để quang hợp. | Thấp | -0,052795 | Có |
-| 4 | Sinh viên cần kiểm tra môn tiên quyết trước khi đăng ký. | Đăng ký học phần có thể yêu cầu điều kiện tiên quyết. | Cao | -0,004012 | Không |
-| 5 | Ký túc xá có giờ đóng cửa. | Thư viện cung cấp không gian học tập. | Thấp | -0,006825 | Có |
+| 1 | Sinh viên đăng ký học phần trên cổng học vụ. | Người học chọn môn học qua hệ thống đào tạo. | Cao | 0,529247 | Có |
+| 2 | Thư viện cho phép sinh viên gia hạn tài liệu. | Sinh viên có thể kéo dài thời gian mượn sách. | Cao | 0,686346 | Có — cao nhất trong 5 cặp |
+| 3 | Học phí phải được thanh toán trước hạn. | Cây xanh cần ánh sáng để quang hợp. | Thấp | -0,024171 | Có — thấp nhất trong 5 cặp |
+| 4 | Sinh viên cần kiểm tra môn tiên quyết trước khi đăng ký. | Đăng ký học phần có thể yêu cầu điều kiện tiên quyết. | Cao | 0,533238 | Có |
+| 5 | Ký túc xá có giờ đóng cửa. | Thư viện cung cấp không gian học tập. | Thấp | 0,256731 | Có — thấp hơn rõ rệt ba cặp đồng nghĩa |
 
 **Kết quả nào bất ngờ nhất? Điều này nói gì về cách embeddings biểu diễn ý nghĩa?**
-> Cặp 2 và cặp 4 bất ngờ nhất vì hai câu gần như đồng nghĩa nhưng điểm lại xấp xỉ 0 hoặc âm. Các điểm trên được tính bằng `MockEmbedder`, vốn tạo vector xác định từ toàn bộ chuỗi nhưng không học ngữ nghĩa; vì vậy nó phù hợp để kiểm tra luồng code chứ không phù hợp để kết luận chất lượng biểu diễn tiếng Việt. Khi benchmark chính thức, nhóm nên dùng cùng một local multilingual embedder để so sánh có ý nghĩa.
+> Cặp 5 bất ngờ nhất vì hai câu khác chủ đề vẫn có cosine dương 0,256731. Tuy
+> nhiên điểm này vẫn thấp hơn rõ rệt ba cặp diễn đạt gần nghĩa (0,529–0,686), còn
+> cặp học phí–quang hợp thấp nhất và hơi âm. Điều đó cho thấy embedding có thể giữ
+> một mức tương đồng nền do cấu trúc câu/ngữ cảnh chung, nên cần đánh giá theo thứ
+> hạng và tập benchmark thay vì coi một ngưỡng cosine đơn lẻ là đúng tuyệt đối.
+> Các điểm được tính bằng multilingual model local, không dùng MockEmbedder.
 
 ---
 
@@ -114,19 +119,19 @@ tests/test_solution.py ..........................................       [100%]
 Tôi chạy cùng 5 câu hỏi chuẩn ghi trong `REPORT_NHOM.md` bằng
 `HeadingAwareChunker(chunk_size=1200)` và mô hình
 `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. Bộ dữ liệu gồm
-8 tài liệu VinUni Library đã làm sạch, tạo 68 chunk. Câu 1 dùng bộ lọc
+8 tài liệu VinUni Library đã làm sạch, tạo 68 chunk. Câu 1 và câu 3 dùng bộ lọc
 `audience=student`; các câu còn lại tìm trên toàn bộ corpus.
 
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Undergraduate: số item, thời hạn, số lần gia hạn? | `_Q1_TOP1_` | `_Q1_SCORE_` | `_Q1_RELEVANT_` | 3 items, 2 weeks, gia hạn một lần trong 1 tuần |
-| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên? | `_Q2_TOP1_` | `_Q2_SCORE_` | `_Q2_RELEVANT_` | Đặt cùng ngày hoặc trước tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
-| 3 | Tài liệu được giữ để nhận trong bao lâu? | `_Q3_TOP1_` | `_Q3_SCORE_` | `_Q3_RELEVANT_` | Giữ 2 ngày, sau đó yêu cầu bị hủy |
-| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | `_Q4_TOP1_` | `_Q4_SCORE_` | `_Q4_RELEVANT_` | Được xem là mất và phải trả chi phí thay thế |
-| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | `_Q5_TOP1_` | `_Q5_SCORE_` | `_Q5_RELEVANT_` | Gửi reserve request form ít nhất 8 tuần trước khóa học |
+| 1 | Undergraduate: số item, thời hạn, số lần gia hạn? | `undergraduate-library-services`, chunk 1 — Borrowing privileges | 0,687499 | Có, top-1 | 3 items, 2 weeks, gia hạn một lần trong 1 tuần |
+| 2 | Giới hạn đặt phòng theo tuần/ngày/phiên? | `library-room-booking`, chunk 0 — Booking rules | 0,598840 | Có, top-1 | Cùng ngày/tối đa 1 tuần; 2 giờ/phiên, 2 phiên/ngày, 4 phiên/tuần |
+| 3 | Tài liệu được giữ để nhận trong bao lâu? | `undergraduate-library-services`, chunk 2 — Equipment loans | 0,683093 | Không ở top-1; chunk đúng hạng 2 | Top-1 thiếu thời hạn 2 ngày nên agent trả lời chưa đủ |
+| 4 | Thiết bị quá hạn hơn 5 ngày thì sao? | `undergraduate-library-services`, chunk 2 — Equipment loans | 0,789779 | Có, top-1 | Được xem là mất và phải trả chi phí thay thế |
+| 5 | Faculty đặt Course Reserve thế nào và trước bao lâu? | `library-course-reserve`, chunk 2 — Faculty/Staff/instructors | 0,738828 | Có, top-1 | Gửi reserve request form ít nhất 8 tuần trước khóa học |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** `_TOP3_SUCCESSES_` / 5  
-**Điểm retrieval theo rubric:** `_BENCHMARK_SCORE_` / 10.
+**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** `5` / 5
+**Điểm retrieval theo rubric:** `9` / 10.
 
 Kết quả đầy đủ có thể tái lập bằng `python bench.py --provider local` và được
 lưu trong `report/benchmark_results.json`. Agent dùng câu trả lời trích xuất
@@ -134,9 +139,12 @@ offline: chỉ chọn câu từ context đã retrieve và gắn chỉ số ngu�
 sinh thêm sự kiện khi máy không có API key.
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> Chưa thể điền trung thực vì buổi demo chưa diễn ra và chưa nhận kết quả từ các
-> thành viên khác. Sau buổi demo, tôi sẽ bổ sung 2–3 câu về một chiến lược thực tế
-> đã quan sát, thay vì dự đoán trước nội dung của người khác.
+> Từ bốn chiến lược của các thành viên khác, tôi nhận thấy SentenceChunker có thể đạt
+> cùng 9/10 như HeadingAware nhưng phải tạo 109 chunk thay vì 68. Fixed-size có
+> overlap vẫn chỉ đạt 7/10 vì cắt các giới hạn trong cùng một mục. Paragraph của
+> Nguyễn Quang Tường cũng đạt 9/10 với chỉ 44 chunks nhưng thiếu heading ở các
+> chunk sau. Vì vậy chất lượng ranh giới và khả năng giữ cấu trúc quan trọng hơn
+> việc chỉ tăng số chunk.
 
 ---
 
@@ -148,5 +156,5 @@ sinh thêm sự kiện khi máy không có API key.
 | Hướng tiếp cận của tôi (My Approach) | 10 / 10 |
 | Hoàn thiện code (Core Implementation — tests) | 30 / 30 |
 | Dự đoán độ tương tự (Similarity Predictions) | 5 / 5 |
-| Kết quả truy xuất của tôi (Competition Results) | `_BENCHMARK_SCORE_` / 10 |
-| **Tổng phần cá nhân (trước phản hồi demo)** | **`_PERSONAL_TOTAL_` / 60** |
+| Kết quả truy xuất của tôi (Competition Results) | `9` / 10 |
+| **Tổng phần cá nhân** | **`59` / 60** |

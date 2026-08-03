@@ -9,7 +9,15 @@ from pathlib import Path
 
 from ingest import build_knowledge_base, load_documents
 from src.agent import KnowledgeBaseAgent
-from src.chunking import ChunkingStrategyComparator, HeadingAwareChunker
+from src.chunking import (
+    ChunkingStrategyComparator,
+    FixedSizeChunker,
+    HeadingAwareChunker,
+    ParagraphChunker,
+    RecursiveChunker,
+    SentenceChunker,
+    compute_similarity,
+)
 from src.embeddings import (
     LOCAL_EMBEDDING_MODEL,
     LexicalHashEmbedder,
@@ -61,6 +69,67 @@ BENCHMARKS = [
         "expected": ["reserve request form", "at least 8 weeks"],
         "metadata_filter": None,
         "gold_doc": "library-course-reserve",
+    },
+]
+
+STRATEGIES = [
+    {
+        "id": "pham_dinh_minh_heading",
+        "label": "Phạm Đình Minh — HeadingAware(1200)",
+        "chunker": lambda: HeadingAwareChunker(chunk_size=1200),
+    },
+    {
+        "id": "pham_duc_trung_recursive",
+        "label": "Phạm Đức Trung — Recursive(500)",
+        "chunker": lambda: RecursiveChunker(chunk_size=500),
+    },
+    {
+        "id": "dong_dai_huy_sentence",
+        "label": "Đồng Đại Huy — Sentence(3 câu)",
+        "chunker": lambda: SentenceChunker(max_sentences_per_chunk=3),
+    },
+    {
+        "id": "nguyen_dinh_binh_fixed",
+        "label": "Nguyễn Đình Bình — Fixed(500, overlap=50)",
+        "chunker": lambda: FixedSizeChunker(chunk_size=500, overlap=50),
+    },
+    {
+        "id": "nguyen_quang_tuong_paragraph",
+        "label": "Nguyễn Quang Tường — Paragraph(800)",
+        "chunker": lambda: ParagraphChunker(chunk_size=800),
+    },
+]
+
+SIMILARITY_PAIRS = [
+    {
+        "id": 1,
+        "a": "Sinh viên đăng ký học phần trên cổng học vụ.",
+        "b": "Người học chọn môn học qua hệ thống đào tạo.",
+        "prediction": "high",
+    },
+    {
+        "id": 2,
+        "a": "Thư viện cho phép sinh viên gia hạn tài liệu.",
+        "b": "Sinh viên có thể kéo dài thời gian mượn sách.",
+        "prediction": "high",
+    },
+    {
+        "id": 3,
+        "a": "Học phí phải được thanh toán trước hạn.",
+        "b": "Cây xanh cần ánh sáng để quang hợp.",
+        "prediction": "low",
+    },
+    {
+        "id": 4,
+        "a": "Sinh viên cần kiểm tra môn tiên quyết trước khi đăng ký.",
+        "b": "Đăng ký học phần có thể yêu cầu điều kiện tiên quyết.",
+        "prediction": "high",
+    },
+    {
+        "id": 5,
+        "a": "Ký túc xá có giờ đóng cửa.",
+        "b": "Thư viện cung cấp không gian học tập.",
+        "prediction": "low",
     },
 ]
 
@@ -127,13 +196,13 @@ def baseline() -> list[dict]:
     return rows
 
 
-def run(provider: str) -> dict:
-    embedder, backend = select_embedder(provider)
+def evaluate_strategy(embedder, strategy: dict) -> dict:
+    chunker = strategy["chunker"]()
     store = build_knowledge_base(
         DATA_DIR,
         embedding_fn=embedder,
-        chunker=HeadingAwareChunker(chunk_size=1200),
-        collection_name="vinuni_library_f1",
+        chunker=chunker,
+        collection_name=f"vinuni_library_f1_{strategy['id']}",
     )
     agent = KnowledgeBaseAgent(store, llm_fn=extractive_llm)
     benchmark_rows = []
@@ -172,15 +241,38 @@ def run(provider: str) -> dict:
         })
 
     return {
-        "corpus": str(DATA_DIR),
-        "document_count": len(load_documents(DATA_DIR)),
-        "chunker": "HeadingAwareChunker(chunk_size=1200)",
-        "embedding_backend": backend,
+        "strategy_id": strategy["id"],
+        "strategy_label": strategy["label"],
+        "chunker": chunker.__class__.__name__,
         "chunk_count": store.get_collection_size(),
-        "baseline": baseline(),
         "benchmarks": benchmark_rows,
         "retrieval_points": sum(row["points"] for row in benchmark_rows),
         "top3_successes": sum(bool(row["expected_in_top3"]) for row in benchmark_rows),
+    }
+
+
+def run(provider: str) -> dict:
+    embedder, backend = select_embedder(provider)
+    strategy_results = [evaluate_strategy(embedder, strategy) for strategy in STRATEGIES]
+    similarity_results = [
+        {
+            **pair,
+            "actual_score": round(
+                compute_similarity(embedder(pair["a"]), embedder(pair["b"])), 6
+            ),
+        }
+        for pair in SIMILARITY_PAIRS
+    ]
+    personal = strategy_results[0]
+    return {
+        "corpus": str(DATA_DIR),
+        "document_count": len(load_documents(DATA_DIR)),
+        "embedding_backend": backend,
+        "baseline": baseline(),
+        **personal,
+        "strategies": strategy_results,
+        "similarity_predictions": similarity_results,
+        "best_score": max(row["retrieval_points"] for row in strategy_results),
     }
 
 
@@ -198,6 +290,9 @@ def main() -> int:
         "chunks": result["chunk_count"],
         "top3_successes": result["top3_successes"],
         "retrieval_points": result["retrieval_points"],
+        "strategy_scores": {
+            row["strategy_id"]: row["retrieval_points"] for row in result["strategies"]
+        },
         "output": str(args.output),
     }, ensure_ascii=False, indent=2))
     return 0

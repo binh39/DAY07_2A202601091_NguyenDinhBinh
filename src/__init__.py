@@ -2,6 +2,8 @@ from .agent import KnowledgeBaseAgent
 from .chunking import (
     ChunkingStrategyComparator,
     FixedSizeChunker,
+    HeadingAwareChunker,
+    ParagraphChunker,
     RecursiveChunker,
     SentenceChunker,
     compute_similarity,
@@ -9,6 +11,7 @@ from .chunking import (
 from .embeddings import (
     EMBEDDING_PROVIDER_ENV,
     LOCAL_EMBEDDING_MODEL,
+    LexicalHashEmbedder,
     OPENAI_EMBEDDING_MODEL,
     LocalEmbedder,
     MockEmbedder,
@@ -21,6 +24,8 @@ from .store import EmbeddingStore
 __all__ = [
     "Document",
     "FixedSizeChunker",
+    "HeadingAwareChunker",
+    "ParagraphChunker",
     "SentenceChunker",
     "RecursiveChunker",
     "ChunkingStrategyComparator",
@@ -29,6 +34,7 @@ __all__ = [
     "KnowledgeBaseAgent",
     "MockEmbedder",
     "LocalEmbedder",
+    "LexicalHashEmbedder",
     "OpenAIEmbedder",
     "_mock_embed",
     "LOCAL_EMBEDDING_MODEL",

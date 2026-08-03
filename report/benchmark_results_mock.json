@@ -1,9 +1,7 @@
 {
   "corpus": "data\\vinuni_library",
   "document_count": 8,
-  "chunker": "HeadingAwareChunker(chunk_size=700)",
   "embedding_backend": "mock embeddings fallback",
-  "chunk_count": 103,
   "baseline": [
     {
       "doc_id": "faculty-library-services",
@@ -60,6 +58,10 @@
       "avg_length": 277.0
     }
   ],
+  "strategy_id": "pham_dinh_minh_heading",
+  "strategy_label": "Phạm Đình Minh — HeadingAware(1200)",
+  "chunker": "HeadingAwareChunker",
+  "chunk_count": 68,
   "benchmarks": [
     {
       "id": 1,
@@ -68,7 +70,7 @@
       "expected": [
         "3",
         "2 weeks",
-        "one time"
+        "once"
       ],
       "metadata_filter": {
         "audience": "student"
@@ -78,34 +80,34 @@
         {
           "rank": 1,
           "doc_id": "undergraduate-library-services",
-          "chunk_index": 5,
+          "chunk_index": 2,
           "score": 0.158605,
           "preview": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first fl"
         },
         {
           "rank": 2,
           "doc_id": "undergraduate-library-services",
-          "chunk_index": 2,
+          "chunk_index": 0,
           "score": 0.100244,
           "preview": "## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment."
         },
         {
           "rank": 3,
           "doc_id": "undergraduate-library-services",
-          "chunk_index": 1,
-          "score": 0.098831,
-          "preview": "## Borrowing"
+          "chunk_index": 4,
+          "score": 0.094846,
+          "preview": "## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled "
         }
       ],
       "relevant_rank": null,
       "expected_in_top3": false,
-      "agent_answer": "Equipment can be borrowed during 1 working day. [1] Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. [1] Due time is 15 minutes before library’s closing time. [1]",
+      "agent_answer": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. [1]",
       "agent_answer_has_expected": false,
       "points": 0
     },
     {
       "id": 2,
-      "query": "How far in advance can a library study room be booked, and what are the session, daily, and weekly limits?",
+      "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
       "gold_answer": "A room can be booked the same day or up to 1 week ahead, for at most 2 hours per session, 2 sessions per day and 4 sessions per week.",
       "expected": [
         "1 week",
@@ -119,66 +121,68 @@
         {
           "rank": 1,
           "doc_id": "library-faq",
-          "chunk_index": 13,
-          "score": 0.294011,
-          "preview": "## * Note + Failure to make a payment on time does not excuse patrons from the responsibility of returning or renewing items. + Patrons must pay both an overdue fine and an additional fee equivalent to the cover price of borrowed items if they have not been returned 30 days after the due date."
+          "chunk_index": 18,
+          "score": 0.33954,
+          "preview": "## 16. How are books arranged on the shelves? VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange books on the shelves. According to this system, the call number starts with letters representing the subject of the book, followed by numbers indicating the specific content of the book. This call number is printed and"
         },
         {
           "rank": 2,
           "doc_id": "library-faq",
-          "chunk_index": 5,
-          "score": 0.23287,
-          "preview": "## 2. When in need of information support or clarification, how could I contact the library?"
+          "chunk_index": 9,
+          "score": 0.27168,
+          "preview": "## 8. What should I do if I lose or damage a library book? Lost or damaged items should be reported to the library in a timely manner. Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff."
         },
         {
           "rank": 3,
-          "doc_id": "library-access-services-policy",
-          "chunk_index": 6,
-          "score": 0.2098,
-          "preview": "## 1.2. Library access VinUni ID Required: Only students, faculty, and staff with a valid VinUni ID can enter the library, borrow items, or use electronic resources. IDs must be shown when requested. Non-Regular Users: Adjunct, affiliated faculty, and eligible Vingroup or partner staff may apply for access via the on the library website. Access Restriction: "
+          "doc_id": "library-faq",
+          "chunk_index": 11,
+          "score": 0.267204,
+          "preview": "## 9. What should I do if I discover that a borrowed document is torn, missing pages, or marked? If you discover that a borrowed document is torn, missing pages, or marked, you must immediately report it to the library staff to avoid being held responsible for the missing pages. Provide them with specific details about the damage, such as the extent of teari"
         }
       ],
       "relevant_rank": null,
       "expected_in_top3": false,
-      "agent_answer": "+ Patrons must pay both an overdue fine and an additional fee equivalent to the cover price of borrowed items if they have not been returned 30 days after the due date. [1] 2. [2] If you notice a breach or have concerns, contact Security at (0247 108 9779 ext. [3]",
+      "agent_answer": "## 16. How are books arranged on the shelves? VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange books on the shelves. According to this system, the call number starts with letters representing the subject of the book, followed by numbers indicating the specific content of the book. This call number is printed and attached to the spine of the book along the vertical column and is used to arrange books on the shelves. Books are arranged on the shelves based on their call numbers, in left-to-right and top-to-bottom order. The top of each shelf provides an indication of the range of call numbers and the subject group of books placed on that shelf. [1]",
       "agent_answer_has_expected": false,
       "points": 0
     },
     {
       "id": 3,
-      "query": "How long is a requested library item held for pickup?",
+      "query": "For how many days are requested library items held for pickup?",
       "gold_answer": "A requested item is held for 2 days; otherwise the request is cancelled.",
       "expected": [
         "held for 2 days"
       ],
-      "metadata_filter": null,
-      "gold_doc": "library-access-services-policy",
+      "metadata_filter": {
+        "audience": "student"
+      },
+      "gold_doc": "undergraduate-library-services",
       "top_results": [
         {
           "rank": 1,
-          "doc_id": "library-faq",
-          "chunk_index": 9,
-          "score": 0.346518,
-          "preview": "## 5. How can I borrow library books to take home? You can use the self – check machine on either the 1st floor or the 2nd floor to borrow or return print books. The 24/7 book return machine at the library main entrance is just for checking in books only. Please click here to know how to borrow, return and renew books with self-check machines in the library."
+          "doc_id": "undergraduate-library-services",
+          "chunk_index": 3,
+          "score": 0.076462,
+          "preview": "## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker"
         },
         {
           "rank": 2,
-          "doc_id": "library-faq",
-          "chunk_index": 31,
-          "score": 0.217509,
-          "preview": "## Then, please check the error message displaying on the printer to address the issue HELP/SPOOLING error -> Check if the printer tray is securely closed, and make sure the formatting is correct, for example, Tray 1, A4 paper, etc. Unable to access the computer for printing -> Log in to the student Wi-Fi network and sign in to your Outlook email account. Pa"
+          "doc_id": "undergraduate-library-services",
+          "chunk_index": 2,
+          "score": -0.016751,
+          "preview": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first fl"
         },
         {
           "rank": 3,
-          "doc_id": "library-hours-access",
-          "chunk_index": 0,
-          "score": 0.205385,
-          "preview": "# Library Hours and Access"
+          "doc_id": "undergraduate-library-services",
+          "chunk_index": 4,
+          "score": -0.043632,
+          "preview": "## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled "
         }
       ],
       "relevant_rank": null,
       "expected_in_top3": false,
-      "agent_answer": "You can use the self – check machine on either the 1st floor or the 2nd floor to borrow or return print books. [1] The 24/7 book return machine at the library main entrance is just for checking in books only. [1] 5. [1]",
+      "agent_answer": "## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker [1]",
       "agent_answer_has_expected": false,
       "points": 0
     },
@@ -197,28 +201,28 @@
         {
           "rank": 1,
           "doc_id": "library-access-services-policy",
-          "chunk_index": 2,
+          "chunk_index": 0,
           "score": 0.33635,
           "preview": "## I. PURPOSES To provide guidance for library patrons about the use of library resources, services, and facilities."
         },
         {
           "rank": 2,
           "doc_id": "library-faq",
-          "chunk_index": 7,
+          "chunk_index": 3,
           "score": 0.252315,
           "preview": "## 3. Where can I find the rules, regulations, and procedures for borrowing/returning books at the library? Please refer to the library policy on the library’s website: Library – VinUniversity"
         },
         {
           "rank": 3,
-          "doc_id": "library-access-services-policy",
-          "chunk_index": 4,
-          "score": 0.247026,
-          "preview": "## 1. General regulations"
+          "doc_id": "library-fines-damages",
+          "chunk_index": 0,
+          "score": 0.230305,
+          "preview": "# Library Fines Damage and Replacement Charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff."
         }
       ],
       "relevant_rank": null,
       "expected_in_top3": false,
-      "agent_answer": "3. [2] 1. [3] To provide guidance for library patrons about the use of library resources, services, and facilities. [1]",
+      "agent_answer": "## I. PURPOSES To provide guidance for library patrons about the use of library resources, services, and facilities. [1]",
       "agent_answer_has_expected": false,
       "points": 0
     },
@@ -236,32 +240,1132 @@
         {
           "rank": 1,
           "doc_id": "library-faq",
-          "chunk_index": 36,
+          "chunk_index": 26,
           "score": 0.25406,
           "preview": "## 23. How to find electronic resources in the library? Please click here to read the instructions for finding electronic resources such as eBooks and databases."
         },
         {
           "rank": 2,
           "doc_id": "library-faq",
-          "chunk_index": 20,
+          "chunk_index": 12,
           "score": 0.249423,
           "preview": "## 10. Where can I see the return date or overdue book return date? To view information about borrowing books, due dates, or overdue status, you can visit the website Library – VinUniversity and select the ” My Library Account” section. Your login credentials will be your VinUni account. Please read this libguides for more details."
         },
         {
           "rank": 3,
-          "doc_id": "library-faq",
-          "chunk_index": 28,
-          "score": 0.24349,
-          "preview": "## For more detailed, please see the steps below 17. If I have suggestions for the library, who should I contact? Or which mailbox should I use? How should I proceed? The library welcomes constructive contributions and suggestions from readers. There are some ways you can contact us as below: Phone: +84-2471089779, ext: 9007 Email: [email protected] Chat wit"
+          "doc_id": "library-hours-access",
+          "chunk_index": 0,
+          "score": 0.204078,
+          "preview": "## Opening hours from July to August Monday to Friday: 8:45 am – 5:00 pm Saturday and Sunday: Closed (except for VinUni staff working Saturdays) 24/7 Learning Space: Remains open and accessible at all times. Please note: The circulation desk will not be operational, but information services will still be available upon request via email: [email protected] Op"
         }
       ],
       "relevant_rank": null,
       "expected_in_top3": false,
-      "agent_answer": "23. [1] 10. [2] Phone: +84-2471089779, ext: 9007 [3]",
+      "agent_answer": "## 23. How to find electronic resources in the library? Please click here to read the instructions for finding electronic resources such as eBooks and databases. [1]",
       "agent_answer_has_expected": false,
       "points": 0
     }
   ],
   "retrieval_points": 0,
-  "top3_successes": 0
+  "top3_successes": 0,
+  "strategies": [
+    {
+      "strategy_id": "pham_dinh_minh_heading",
+      "strategy_label": "Phạm Đình Minh — HeadingAware(1200)",
+      "chunker": "HeadingAwareChunker",
+      "chunk_count": 68,
+      "benchmarks": [
+        {
+          "id": 1,
+          "query": "For undergraduate students, how many items can be borrowed, for how long, and how many renewals are allowed?",
+          "gold_answer": "Undergraduates may borrow 3 items for 2 weeks and renew once (for 1 week).",
+          "expected": [
+            "3",
+            "2 weeks",
+            "once"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.158605,
+              "preview": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first fl"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.100244,
+              "preview": "## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment."
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.094846,
+              "preview": "## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled "
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 2,
+          "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
+          "gold_answer": "A room can be booked the same day or up to 1 week ahead, for at most 2 hours per session, 2 sessions per day and 4 sessions per week.",
+          "expected": [
+            "1 week",
+            "2 hours",
+            "2 session",
+            "4 session"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-room-booking",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 18,
+              "score": 0.33954,
+              "preview": "## 16. How are books arranged on the shelves? VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange books on the shelves. According to this system, the call number starts with letters representing the subject of the book, followed by numbers indicating the specific content of the book. This call number is printed and"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 9,
+              "score": 0.27168,
+              "preview": "## 8. What should I do if I lose or damage a library book? Lost or damaged items should be reported to the library in a timely manner. Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff."
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 11,
+              "score": 0.267204,
+              "preview": "## 9. What should I do if I discover that a borrowed document is torn, missing pages, or marked? If you discover that a borrowed document is torn, missing pages, or marked, you must immediately report it to the library staff to avoid being held responsible for the missing pages. Provide them with specific details about the damage, such as the extent of teari"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "## 16. How are books arranged on the shelves? VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange books on the shelves. According to this system, the call number starts with letters representing the subject of the book, followed by numbers indicating the specific content of the book. This call number is printed and attached to the spine of the book along the vertical column and is used to arrange books on the shelves. Books are arranged on the shelves based on their call numbers, in left-to-right and top-to-bottom order. The top of each shelf provides an indication of the range of call numbers and the subject group of books placed on that shelf. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 3,
+          "query": "For how many days are requested library items held for pickup?",
+          "gold_answer": "A requested item is held for 2 days; otherwise the request is cancelled.",
+          "expected": [
+            "held for 2 days"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.076462,
+              "preview": "## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": -0.016751,
+              "preview": "## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first fl"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": -0.043632,
+              "preview": "## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled "
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 4,
+          "query": "What happens when borrowed library equipment is overdue for more than five days?",
+          "gold_answer": "It is considered lost and the borrower must pay for a replacement.",
+          "expected": [
+            "more than 5 days",
+            "considered lost",
+            "replacement"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-access-services-policy",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 0,
+              "score": 0.33635,
+              "preview": "## I. PURPOSES To provide guidance for library patrons about the use of library resources, services, and facilities."
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 3,
+              "score": 0.252315,
+              "preview": "## 3. Where can I find the rules, regulations, and procedures for borrowing/returning books at the library? Please refer to the library policy on the library’s website: Library – VinUniversity"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 0,
+              "score": 0.230305,
+              "preview": "# Library Fines Damage and Replacement Charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff."
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "## I. PURPOSES To provide guidance for library patrons about the use of library resources, services, and facilities. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 5,
+          "query": "How should faculty place materials on Course Reserve, and how early should they submit the request?",
+          "gold_answer": "Faculty use the Library's reserve request form and submit it at least 8 weeks before the course.",
+          "expected": [
+            "reserve request form",
+            "at least 8 weeks"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-course-reserve",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 26,
+              "score": 0.25406,
+              "preview": "## 23. How to find electronic resources in the library? Please click here to read the instructions for finding electronic resources such as eBooks and databases."
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 12,
+              "score": 0.249423,
+              "preview": "## 10. Where can I see the return date or overdue book return date? To view information about borrowing books, due dates, or overdue status, you can visit the website Library – VinUniversity and select the ” My Library Account” section. Your login credentials will be your VinUni account. Please read this libguides for more details."
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-hours-access",
+              "chunk_index": 0,
+              "score": 0.204078,
+              "preview": "## Opening hours from July to August Monday to Friday: 8:45 am – 5:00 pm Saturday and Sunday: Closed (except for VinUni staff working Saturdays) 24/7 Learning Space: Remains open and accessible at all times. Please note: The circulation desk will not be operational, but information services will still be available upon request via email: [email protected] Op"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "## 23. How to find electronic resources in the library? Please click here to read the instructions for finding electronic resources such as eBooks and databases. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        }
+      ],
+      "retrieval_points": 0,
+      "top3_successes": 0
+    },
+    {
+      "strategy_id": "pham_duc_trung_recursive",
+      "strategy_label": "Phạm Đức Trung — Recursive(500)",
+      "chunker": "RecursiveChunker",
+      "chunk_count": 73,
+      "benchmarks": [
+        {
+          "id": 1,
+          "query": "For undergraduate students, how many items can be borrowed, for how long, and how many renewals are allowed?",
+          "gold_answer": "Undergraduates may borrow 3 items for 2 weeks and renew once (for 1 week).",
+          "expected": [
+            "3",
+            "2 weeks",
+            "once"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.090796,
+              "preview": "Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing ti"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.031444,
+              "preview": "Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library re"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.019185,
+              "preview": "All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/"
+            }
+          ],
+          "relevant_rank": 1,
+          "expected_in_top3": true,
+          "agent_answer": "Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds [1]",
+          "agent_answer_has_expected": true,
+          "points": 2
+        },
+        {
+          "id": 2,
+          "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
+          "gold_answer": "A room can be booked the same day or up to 1 week ahead, for at most 2 hours per session, 2 sessions per day and 4 sessions per week.",
+          "expected": [
+            "1 week",
+            "2 hours",
+            "2 session",
+            "4 session"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-room-booking",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 12,
+              "score": 0.265665,
+              "preview": "First, please be sure that you returned the books at self-check machines or 24/7-return-station in library before bringing the books to the bookshelves. Second, you need to check your email to see if there is any confirmation email from library about your return action. Finally, please contact library staff directly at the Information Desk. ## 12. How to fin"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 23,
+              "score": 0.257458,
+              "preview": "## 22. Can I borrow library’s equipment for the long-time event outside of the library building? No, you cannot. The library’s equipment can be used within 1 working day in the library only. Exception: for some external events, you need confirmation from the event sponsor. Please inform your event sponsor to contact the library manager through email ([email "
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 1,
+              "score": 0.250351,
+              "preview": "Physical course reserves are found at the circulation desk. Course reserves are organized by call number. You will need the call number to access course reserves. Course reserves can be used in the library only for a maximum of two hours. Users may borrow a maximum of 2 reserve items at a time. ## Faculty/Staff/instructors"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "First, please be sure that you returned the books at self-check machines or 24/7-return-station in library before bringing the books to the bookshelves. Second, you need to check your email to see if there is any confirmation email from library about your return action. Finally, please contact library staff directly at the Information Desk. ## 12. How to find books at the library? Start your search at the VinUni library homepage at Library – VinUniversity [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 3,
+          "query": "For how many days are requested library items held for pickup?",
+          "gold_answer": "A requested item is held for 2 days; otherwise the request is cancelled.",
+          "expected": [
+            "held for 2 days"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.020374,
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.019423,
+              "preview": "All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 5,
+              "score": 0.018087,
+              "preview": "These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled on a case to case basis."
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 4,
+          "query": "What happens when borrowed library equipment is overdue for more than five days?",
+          "gold_answer": "It is considered lost and the borrower must pay for a replacement.",
+          "expected": [
+            "more than 5 days",
+            "considered lost",
+            "replacement"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-access-services-policy",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.295035,
+              "preview": "All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-room-booking",
+              "chunk_index": 4,
+              "score": 0.240892,
+              "preview": "Table, chairs, flipchart, TV screen 7 A108 Group discussion room 8 seats Table, chairs, flipchart, TV screen 8 A109 Group discussion room 8 seats Table, chairs, flipchart, TV screen 9 A110 Group discussion room 4 seats Table, chairs, flipchart, TV screen 10 A111 Group discussion room 4 seats Table, chairs, flipchart, TV screen 11 A112 Group discussion room 4"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 0,
+              "score": 0.236609,
+              "preview": "# Library Course Reserve Your instructor uses course reserves to provide you with access to selected readings from print and electronic resources such as books, lecture notes, e-books, e-journal articles, and scanned excerpts. ## Students"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 5,
+          "query": "How should faculty place materials on Course Reserve, and how early should they submit the request?",
+          "gold_answer": "Faculty use the Library's reserve request form and submit it at least 8 weeks before the course.",
+          "expected": [
+            "reserve request form",
+            "at least 8 weeks"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-course-reserve",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 1,
+              "score": 0.274959,
+              "preview": "Graduate students may borrow up to 5 items at a time for up to one month per item. Books may be renewed once for two weeks. Renewals of library materials are allowed if there has been no request for that material from other patrons. Materials that are not overdue may be renewed by phone or in-person at the circulation desk. Overdue materials must be renewed "
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 22,
+              "score": 0.241722,
+              "preview": "Email : [email protected] Microsoft Teams: [email protected] Hotline IT : +84-2471089779 Ext 9066 ## 21. The scanner is not working, what should I do? First, please be sure that you follow the instruction Then, please check if the scanner switch is turned on or restart the device. ## Final, If the scanner is still not working, please contact the IT team to g"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-hours-access",
+              "chunk_index": 2,
+              "score": 0.230455,
+              "preview": "24/7 learning space: access to the 24/7 Learning space after the Library closes is restricted to current VinUni students, faculty, and staff only. Location: Building A, VinUniversity. Vinhomes Ocean Park, Gia Lam District, Hanoi."
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "Graduate students may borrow up to 5 items at a time for up to one month per item. Books may be renewed once for two weeks. Renewals of library materials are allowed if there has been no request for that material from other patrons. Materials that are not overdue may be renewed by phone or in-person at the circulation desk. Overdue materials must be renewed in-person at the circulation desk. Requests and Hold [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        }
+      ],
+      "retrieval_points": 2,
+      "top3_successes": 1
+    },
+    {
+      "strategy_id": "dong_dai_huy_sentence",
+      "strategy_label": "Đồng Đại Huy — Sentence(3 câu)",
+      "chunker": "SentenceChunker",
+      "chunk_count": 109,
+      "benchmarks": [
+        {
+          "id": 1,
+          "query": "For undergraduate students, how many items can be borrowed, for how long, and how many renewals are allowed?",
+          "gold_answer": "Undergraduates may borrow 3 items for 2 weeks and renew once (for 1 week).",
+          "expected": [
+            "3",
+            "2 weeks",
+            "once"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.029438,
+              "preview": "Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor."
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.008217,
+              "preview": "Two Self-check machines are also available for borrowing books. Requested items will be held for two days for you to pick up. ## Equipment loans Equipment can be borrowed during 1 working day."
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 5,
+              "score": 0.001834,
+              "preview": "The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Point"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 2,
+          "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
+          "gold_answer": "A room can be booked the same day or up to 1 week ahead, for at most 2 hours per session, 2 sessions per day and 4 sessions per week.",
+          "expected": [
+            "1 week",
+            "2 hours",
+            "2 session",
+            "4 session"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-room-booking",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 35,
+              "score": 0.312467,
+              "preview": "Please contact directly to librarian at Circulation desk to support you. 19. I borrowed the book through the self-check machine, but the alarm sound still rang loudly from RFID gate, what should I do?"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-room-booking",
+              "chunk_index": 0,
+              "score": 0.234374,
+              "preview": "# Library Study Room Booking ## Booking rules Are you looking for a private group discussion space where you and your group can talk, discuss and study uninterrupted? The VinUniversity Library has 19 rooms available to book online. Bookings is on a first-come-first-served basis."
+            },
+            {
+              "rank": 3,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 7,
+              "score": 0.227577,
+              "preview": "Items are to be used in the Library only. The loan period for most of these items is three hours. They are free to borrow, but individuals will be responsible for covering the cost of lost or stolen items.Mouse Headphone IPads Memory Stick (USB) Mobile device chargers Fines for late return are 10,000 VND per hour or part of hour."
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "Please contact directly to librarian at Circulation desk to support you. 19. I borrowed the book through the self-check machine, but the alarm sound still rang loudly from RFID gate, what should I do? [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 3,
+          "query": "For how many days are requested library items held for pickup?",
+          "gold_answer": "A requested item is held for 2 days; otherwise the request is cancelled.",
+          "expected": [
+            "held for 2 days"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 7,
+              "score": 0.158678,
+              "preview": "Appeals will be handled on a case to case basis."
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.153676,
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no "
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": 0.05743,
+              "preview": "Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds You can request books from the VinUni Library online library catalogue. Requests will take one to two business day"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "Appeals will be handled on a case to case basis. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 4,
+          "query": "What happens when borrowed library equipment is overdue for more than five days?",
+          "gold_answer": "It is considered lost and the borrower must pay for a replacement.",
+          "expected": [
+            "more than 5 days",
+            "considered lost",
+            "replacement"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-access-services-policy",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 2,
+              "score": 0.247591,
+              "preview": "## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form which is available in the library website or at the circulation desk on the first floor sho"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-faq",
+              "chunk_index": 11,
+              "score": 0.227012,
+              "preview": "Course-specific material: 20,000 VND/ hour overdue/ document. Equipment: 20,000 VND/ hour overdue/ equipment. ## * Note + Failure to make a payment on time does not excuse patrons from the responsibility of returning or renewing items."
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 2,
+              "score": 0.18931,
+              "preview": "## Additionally, please be aware of the following adjustments ## Please note During July and August, the library will be partially open, with only the second floor accessible. The first floor will be closed. The circulation desk will not be operational, but information services will still be available upon request."
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "## Faculty/Staff/instructors Physical materials are placed in reserves collections on the first floor of the library at the request of faculty, staff, instructors during the time that the courses from different academic units are being offered The reserve request form which is available in the library website or at the circulation desk on the first floor should be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 5,
+          "query": "How should faculty place materials on Course Reserve, and how early should they submit the request?",
+          "gold_answer": "Faculty use the Library's reserve request form and submit it at least 8 weeks before the course.",
+          "expected": [
+            "reserve request form",
+            "at least 8 weeks"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-course-reserve",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 32,
+              "score": 0.328886,
+              "preview": "The top of each shelf provides an indication of the range of call numbers and the subject group of books placed on that shelf. ## For more detailed, please see the steps below 17. If I have suggestions for the library, who should I contact?"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.31174,
+              "preview": "# Graduate Students Faculty and Instructors Library Services ## Borrowing ## My Library Card Your VinUniversity ID serves as your library card. Use it to borrow library materials or equipment. ## Borrowing privileges Graduate students may borrow up to 5 items at a time for up to one month per item."
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.31103,
+              "preview": "Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor."
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "The top of each shelf provides an indication of the range of call numbers and the subject group of books placed on that shelf. ## For more detailed, please see the steps below 17. If I have suggestions for the library, who should I contact? [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        }
+      ],
+      "retrieval_points": 0,
+      "top3_successes": 0
+    },
+    {
+      "strategy_id": "nguyen_dinh_binh_fixed",
+      "strategy_label": "Nguyễn Đình Bình — Fixed(500, overlap=50)",
+      "chunker": "FixedSizeChunker",
+      "chunk_count": 70,
+      "benchmarks": [
+        {
+          "id": 1,
+          "query": "For undergraduate students, how many items can be borrowed, for how long, and how many renewals are allowed?",
+          "gold_answer": "Undergraduates may borrow 3 items for 2 weeks and renew once (for 1 week).",
+          "expected": [
+            "3",
+            "2 weeks",
+            "once"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.000472,
+              "preview": "top IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. "
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": -0.077159,
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no "
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": -0.104031,
+              "preview": "website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be notified by e-mail when your it"
+            }
+          ],
+          "relevant_rank": 2,
+          "expected_in_top3": true,
+          "agent_answer": "top IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled on a case to case basis. [1]",
+          "agent_answer_has_expected": false,
+          "points": 1
+        },
+        {
+          "id": 2,
+          "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
+          "gold_answer": "A room can be booked the same day or up to 1 week ahead, for at most 2 hours per session, 2 sessions per day and 4 sessions per week.",
+          "expected": [
+            "1 week",
+            "2 hours",
+            "2 session",
+            "4 session"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-room-booking",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 3,
+              "score": 0.277639,
+              "preview": "rity at (0247 108 9779 ext. 9901) or alert the on-duty officer. ## 1.3. Courtesy & Safety Rules ## Library users must Respect Property: Do not damage, move, or alter library materials or equipment without permission. Tampering with the network is strictly prohibited. Maintain Cleanliness: Practice good hygiene and dispose of trash properly. Be Considerate: K"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 7,
+              "score": 0.269177,
+              "preview": "damage to library staff before check-out/check-in. If the due date is a holiday, it’s extended to the next open day. Do not hide, misplace, or take items without proper checkout. All loans must be returned, and fines paid at least 1 month before leaving VinUni. Any exceptions to fines or loan terms must be approved by VinUni senior leadership. ## 2.2. Circul"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-room-booking",
+              "chunk_index": 7,
+              "score": 0.259112,
+              "preview": "UTLOOK ## Click here to see the instruction video or follow the steps below to book the room Step 1: Open Microsoft Outlook, open tab Calendar. Step 2: Select tab New Meeting ## Step 3: Fill in necessary information Select Rooms, choose an appropriate room-> OK – Fill in the date and time to use the room – Fill in email address of participants in “To” row, k"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "rity at (0247 108 9779 ext. 9901) or alert the on-duty officer. ## 1.3. Courtesy & Safety Rules ## Library users must Respect Property: Do not damage, move, or alter library materials or equipment without permission. Tampering with the network is strictly prohibited. Maintain Cleanliness: Practice good hygiene and dispose of trash properly. Be Considerate: Keep noise down. No loud talking or playing audio. Phones must be on silent/vibrate. Use Equipment Safely: Learn how to use furniture/e [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 3,
+          "query": "For how many days are requested library items held for pickup?",
+          "gold_answer": "A requested item is held for 2 days; otherwise the request is cancelled.",
+          "expected": [
+            "held for 2 days"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.101173,
+              "preview": "library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also available for borrowing books. Requested items will be held for two days for you to pick up. ## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.061067,
+              "preview": "ent. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. ## T"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 4,
+              "score": 0.057729,
+              "preview": "top IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. "
+            }
+          ],
+          "relevant_rank": 1,
+          "expected_in_top3": true,
+          "agent_answer": "library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also available for borrowing books. Requested items will be held for two days for you to pick up. ## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the l [1]",
+          "agent_answer_has_expected": true,
+          "points": 2
+        },
+        {
+          "id": 4,
+          "query": "What happens when borrowed library equipment is overdue for more than five days?",
+          "gold_answer": "It is considered lost and the borrower must pay for a replacement.",
+          "expected": [
+            "more than 5 days",
+            "considered lost",
+            "replacement"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-access-services-policy",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.313615,
+              "preview": "library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also available for borrowing books. Requested items will be held for two days for you to pick up. ## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-fines-damages",
+              "chunk_index": 0,
+              "score": 0.247915,
+              "preview": "# Library Fines Damage and Replacement Charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. ## Fees for repair or replacement based on the conditi"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 4,
+              "score": 0.240081,
+              "preview": "Use Equipment Safely: Learn how to use furniture/equipment properly. The library is not liable for injury or damage from misuse. Request Permission: For photo/video shoots or special facility use, email: [email protected]. ## Prohibited Items/Actions No smoking or vaping (including in the courtyard) No animals, bikes, skateboards, or similar items No food; o"
+            }
+          ],
+          "relevant_rank": 1,
+          "expected_in_top3": true,
+          "agent_answer": "library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also available for borrowing books. Requested items will be held for two days for you to pick up. ## Equipment loans Equipment can be borrowed during 1 working day. Due time is 15 minutes before library’s closing time. Equipment overdue for more than 05 days will be considered lost, and the borrower will be charged for a replacement. Equipment must be returned directly to the l [1]",
+          "agent_answer_has_expected": true,
+          "points": 2
+        },
+        {
+          "id": 5,
+          "query": "How should faculty place materials on Course Reserve, and how early should they submit the request?",
+          "gold_answer": "Faculty use the Library's reserve request form and submit it at least 8 weeks before the course.",
+          "expected": [
+            "reserve request form",
+            "at least 8 weeks"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-course-reserve",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-course-reserve",
+              "chunk_index": 2,
+              "score": 0.247544,
+              "preview": "ould be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance."
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.217569,
+              "preview": "ent. Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. ## T"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 20,
+              "score": 0.214985,
+              "preview": "steps in the guidance. ## Then, please check the error message displaying on the printer to address the issue HELP/SPOOLING error -> Check if the printer tray is securely closed, and make sure the formatting is correct, for example, Tray 1, A4 paper, etc. Unable to access the computer for printing -> Log in to the student Wi-Fi network and sign in to your Ou"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "ould be submitted to the library at least 8 weeks in prior to the start of the course. Please download the course reserve form for your course reserve. Please review our library course material policy in advance. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        }
+      ],
+      "retrieval_points": 5,
+      "top3_successes": 3
+    },
+    {
+      "strategy_id": "nguyen_quang_tuong_paragraph",
+      "strategy_label": "Nguyễn Quang Tường — Paragraph(800)",
+      "chunker": "ParagraphChunker",
+      "chunk_count": 44,
+      "benchmarks": [
+        {
+          "id": 1,
+          "query": "For undergraduate students, how many items can be borrowed, for how long, and how many renewals are allowed?",
+          "gold_answer": "Undergraduates may borrow 3 items for 2 weeks and renew once (for 1 week).",
+          "expected": [
+            "3",
+            "2 weeks",
+            "once"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 0,
+              "score": 0.003533,
+              "preview": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no "
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": -0.061856,
+              "preview": "Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The fo"
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": -0.09109,
+              "preview": "You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be notified by e-mail when your items are ready for pick up. Up-to-date status reports are also available in your library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also "
+            }
+          ],
+          "relevant_rank": 1,
+          "expected_in_top3": true,
+          "agent_answer": "# Undergraduate Students and Staff Library Services ## Borrowing ## My library card Your VinUniversity ID serves as your library card to borrow library materials or equipment. ## Borrowing privileges Undergraduate students may borrow up to 3 items during two weeks per item. Books may be renewed once for one week if they are not overdue and there has been no request for them by any other patrons. Books can be renewed online through library’s website or onsite with Self-check machines at 1st floor or 2nd floor in library. Policy Borrowed items Borrowing time Renewal Undergraduate student 3 2 weeks 1 week (one time only) Requests and Holds [1]",
+          "agent_answer_has_expected": true,
+          "points": 2
+        },
+        {
+          "id": 2,
+          "query": "What are the room booking limits: hours per session, sessions per day and per week, and how far in advance?",
+          "gold_answer": "A room can be booked the same day or up to 1 week ahead, for at most 2 hours per session, 2 sessions per day and 4 sessions per week.",
+          "expected": [
+            "1 week",
+            "2 hours",
+            "2 session",
+            "4 session"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-room-booking",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 2,
+              "score": 0.20262,
+              "preview": "Overdue fines accrue from the due date to the date when the item is reported lost; or when the item is returned (if found afterwards). For appeals, please an email to the library. Appeals will be handled on a case to case basis. Equipment Loans The following equipment is available for loan from the Circulation desk. Items are to be used in the Library only. "
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.198363,
+              "preview": "These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled on a case to case basis."
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 7,
+              "score": 0.164735,
+              "preview": "## 11. After returning the book to the library, why do I still see it listed as overdue in my account? First, please be sure that you returned the books at self-check machines or 24/7-return-station in library before bringing the books to the bookshelves. Second, you need to check your email to see if there is any confirmation email from library about your r"
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "Overdue fines accrue from the due date to the date when the item is reported lost; or when the item is returned (if found afterwards). For appeals, please an email to the library. Appeals will be handled on a case to case basis. Equipment Loans The following equipment is available for loan from the Circulation desk. Items are to be used in the Library only. The loan period for most of these items is three hours. They are free to borrow, but individuals will be responsible for covering the cost of lost or stolen items.Mouse Headphone IPads Memory Stick (USB) Mobile device chargers Fines for late return are 10,000 VND per hour or part of hour. Cost to replacement parts will be determined by the library staff. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 3,
+          "query": "For how many days are requested library items held for pickup?",
+          "gold_answer": "A requested item is held for 2 days; otherwise the request is cancelled.",
+          "expected": [
+            "held for 2 days"
+          ],
+          "metadata_filter": {
+            "audience": "student"
+          },
+          "gold_doc": "undergraduate-library-services",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 2,
+              "score": 0.078199,
+              "preview": "Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The fo"
+            },
+            {
+              "rank": 2,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 3,
+              "score": 0.018087,
+              "preview": "These fines and fees are regulated in VinUni’s Financial Regulations and Tariff. For appeals, please send an email to the library. Appeals will be handled on a case to case basis."
+            },
+            {
+              "rank": 3,
+              "doc_id": "undergraduate-library-services",
+              "chunk_index": 1,
+              "score": -0.107833,
+              "preview": "You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be notified by e-mail when your items are ready for pick up. Up-to-date status reports are also available in your library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also "
+            }
+          ],
+          "relevant_rank": 3,
+          "expected_in_top3": true,
+          "agent_answer": "Equipment must be returned directly to the library and received by a library staff at the circulation desk on the first floor. The library reserves the right to recall equipment for regular maintenance or for any reason the librarian may deem appropriate. All mercies regarding fines and loan periods need to be approved by university senior leaders. ## The following equipment is available for loan from the Circulation desk at 1st floor Latop IPad Charger Mouse Headphone Adapter Pointer Marker and Eraser Locker ## Fines and other charges Patrons will be charged fines for overdue materials/equipment or material/equipment repair and replacement fees. For more detailed, please read it in Library Policies for users. [1]",
+          "agent_answer_has_expected": false,
+          "points": 1
+        },
+        {
+          "id": 4,
+          "query": "What happens when borrowed library equipment is overdue for more than five days?",
+          "gold_answer": "It is considered lost and the borrower must pay for a replacement.",
+          "expected": [
+            "more than 5 days",
+            "considered lost",
+            "replacement"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-access-services-policy",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-faq",
+              "chunk_index": 10,
+              "score": 0.318166,
+              "preview": "VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange books on the shelves. According to this system, the call number starts with letters representing the subject of the book, followed by numbers indicating the specific content of the book. This call number is printed and attached to the spine of the book along the v"
+            },
+            {
+              "rank": 2,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 0,
+              "score": 0.241991,
+              "preview": "# Graduate Students Faculty and Instructors Library Services ## Borrowing ## My Library Card Your VinUniversity ID serves as your library card. Use it to borrow library materials or equipment. ## Borrowing privileges Graduate students may borrow up to 5 items at a time for up to one month per item. Books may be renewed once for two weeks. Renewals of library"
+            },
+            {
+              "rank": 3,
+              "doc_id": "library-faq",
+              "chunk_index": 1,
+              "score": 0.205741,
+              "preview": "The circulation desk will not be operational, but information services will still be available upon request. ## 2. When in need of information support or clarification, how could I contact the library? ## When you have information requests or require assistance, you can contact the library via Meet us: Circulation desk, 1st floor, building A, VinUniversity. "
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "VinUni Library uses the Library of Congress Classification (LCC) system to classify and arrange books on the shelves. According to this system, the call number starts with letters representing the subject of the book, followed by numbers indicating the specific content of the book. This call number is printed and attached to the spine of the book along the vertical column and is used to arrange books on the shelves. Books are arranged on the shelves based on their call numbers, in left-to-right and top-to-bottom order. The top of each shelf provides an indication of the range of call numbers and the subject group of books placed on that shelf. ## For more detailed, please see the steps below [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        },
+        {
+          "id": 5,
+          "query": "How should faculty place materials on Course Reserve, and how early should they submit the request?",
+          "gold_answer": "Faculty use the Library's reserve request form and submit it at least 8 weeks before the course.",
+          "expected": [
+            "reserve request form",
+            "at least 8 weeks"
+          ],
+          "metadata_filter": null,
+          "gold_doc": "library-course-reserve",
+          "top_results": [
+            {
+              "rank": 1,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 5,
+              "score": 0.223813,
+              "preview": "· Guests / Interns / Alumni Not eligible to borrow ## Note Faculty borrowing textbooks for teaching can request a 6-month loan, but items may be recalled if requested by others. Request for extension should be made to [email protected] ## 2.3. Requesting Books or CDs/DVDs Patrons can request items that are currently checked out via the . ## Requests won’t be"
+            },
+            {
+              "rank": 2,
+              "doc_id": "library-access-services-policy",
+              "chunk_index": 1,
+              "score": 0.213215,
+              "preview": "VinUni ID Required: Only students, faculty, and staff with a valid VinUni ID can enter the library, borrow items, or use electronic resources. IDs must be shown when requested. Non-Regular Users: Adjunct, affiliated faculty, and eligible Vingroup or partner staff may apply for access via the on the library website. Access Restriction: Library resources and f"
+            },
+            {
+              "rank": 3,
+              "doc_id": "faculty-library-services",
+              "chunk_index": 1,
+              "score": 0.192349,
+              "preview": "You can request books from the VinUni Library online library catalogue. Requests will take one to two business days. You will be notified by e-mail when your items are ready for pick up. Up-to-date status reports are also available in your library account. You can borrow the books from the VinUni Library circulation counter. Two Self-check machines are also "
+            }
+          ],
+          "relevant_rank": null,
+          "expected_in_top3": false,
+          "agent_answer": "· Guests / Interns / Alumni Not eligible to borrow ## Note Faculty borrowing textbooks for teaching can request a 6-month loan, but items may be recalled if requested by others. Request for extension should be made to [email protected] ## 2.3. Requesting Books or CDs/DVDs Patrons can request items that are currently checked out via the . ## Requests won’t be accepted if The item is in the Course Reserve. It is lost, missing, or non-circulating. Your borrowing privileges are blocked. You’ve reached your borrowing limit. Once ready, the item will be held for 2 days. If not picked up, the request will be canceled. Only the requesting patron can pick up the item in person. ## 2.4. Recalls All borrowed items can be recalled after 1 week. [1]",
+          "agent_answer_has_expected": false,
+          "points": 0
+        }
+      ],
+      "retrieval_points": 3,
+      "top3_successes": 2
+    }
+  ],
+  "similarity_predictions": [
+    {
+      "id": 1,
+      "a": "Sinh viên đăng ký học phần trên cổng học vụ.",
+      "b": "Người học chọn môn học qua hệ thống đào tạo.",
+      "prediction": "high",
+      "actual_score": -0.042612
+    },
+    {
+      "id": 2,
+      "a": "Thư viện cho phép sinh viên gia hạn tài liệu.",
+      "b": "Sinh viên có thể kéo dài thời gian mượn sách.",
+      "prediction": "high",
+      "actual_score": -0.091082
+    },
+    {
+      "id": 3,
+      "a": "Học phí phải được thanh toán trước hạn.",
+      "b": "Cây xanh cần ánh sáng để quang hợp.",
+      "prediction": "low",
+      "actual_score": -0.016583
+    },
+    {
+      "id": 4,
+      "a": "Sinh viên cần kiểm tra môn tiên quyết trước khi đăng ký.",
+      "b": "Đăng ký học phần có thể yêu cầu điều kiện tiên quyết.",
+      "prediction": "high",
+      "actual_score": -0.090175
+    },
+    {
+      "id": 5,
+      "a": "Ký túc xá có giờ đóng cửa.",
+      "b": "Thư viện cung cấp không gian học tập.",
+      "prediction": "low",
+      "actual_score": 0.074873
+    }
+  ],
+  "best_score": 5
 }

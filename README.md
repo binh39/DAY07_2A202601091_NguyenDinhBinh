@@ -264,6 +264,7 @@ python -m pip install -r requirements-local.txt
 python bench.py --provider local
 ```
 
-Kết quả chi tiết được ghi vào `report/benchmark_results.json`. Có thể dùng
-`--provider mock` để kiểm tra luồng code, nhưng không dùng kết quả mock để kết
-luận về chất lượng truy xuất ngữ nghĩa.
+Kết quả chi tiết được ghi vào `report/benchmark_results.json`, gồm chiến lược
+HeadingAware của Phạm Đình Minh và bốn chiến lược nhóm Recursive, Sentence,
+Fixed, Paragraph chạy trên cùng năm câu hỏi. Có thể dùng `--provider mock` để kiểm tra luồng
+code, nhưng không dùng kết quả mock để kết luận về chất lượng truy xuất ngữ nghĩa.

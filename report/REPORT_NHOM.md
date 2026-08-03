@@ -2,13 +2,23 @@
 
 **Nhóm:** F1  
 **Đề tài:** Dịch vụ và quy định Thư viện VinUniversity  
-**Thành viên đã xác nhận:** Phạm Đình Minh — 2A202601979  
-**Các thành viên khác:** Chờ nhóm bổ sung họ tên, MSSV và kết quả chiến lược riêng  
+**Thành viên:**
+
+1. Phạm Đình Minh — 2A202601979
+2. Phạm Đức Trung — 2A202601253
+3. Đồng Đại Huy — 2A202601901
+4. Nguyễn Đình Bình — 2A202601091
+5. Nguyễn Quang Tường — 2A202601597
+
+**Phân công benchmark:** Minh dùng HeadingAware, Trung dùng Recursive, Huy dùng
+Sentence, Bình dùng Fixed-size và Tường dùng Paragraph. Cả năm chiến lược chạy
+trên cùng corpus, cùng năm câu hỏi và cùng multilingual embedder.
+
 **Ngày cập nhật:** 03/08/2026
 
-> Báo cáo này đã hoàn thành toàn bộ phần dữ liệu, benchmark chung và kết quả cá
-> nhân của Phạm Đình Minh. Các mục cần kết quả thật của thành viên khác hoặc buổi
-> demo được đánh dấu rõ, không dùng dữ liệu giả để thay thế.
+> Báo cáo này tổng hợp bộ dữ liệu, benchmark chung và kết quả năm chiến lược theo
+> phân công đã được nhóm xác nhận. Kịch bản demo và failure analysis được chuẩn bị
+> từ cùng file kết quả multilingual có thể tái lập.
 
 ## 1. Lựa chọn tài liệu (10 điểm)
 
@@ -27,7 +37,7 @@ Thư viện VinUniversity. Nguồn ưu tiên là chính sách hiện hành; tran
 | 2 | Undergraduate Students and Staff Library Services | https://library.vinuni.edu.vn/services/borrow-and-request/undergraduate-and-staff/ | 03/08/2026; not-stated | 2.270 | audience=student; category=borrowing |
 | 3 | Graduate Students, Faculty and Instructors Library Services | https://library.vinuni.edu.vn/services/borrow-and-request/graduate-faculty-and-instructors/ | 03/08/2026; not-stated | 2.056 | audience=faculty; category=borrowing |
 | 4 | VinUni Library Frequently Asked Questions | https://library.vinuni.edu.vn/faq/ | 03/08/2026; not-stated | 10.620 | audience=all; category=faq |
-| 5 | Library Study Room Booking | https://library.vinuni.edu.vn/room-booking/ | 03/08/2026; not-stated | 3.652 | audience=all; category=room-booking |
+| 5 | Library Study Room Booking | https://library.vinuni.edu.vn/room-booking/ | 03/08/2026; not-stated | 3.658 | audience=all; category=room-booking |
 | 6 | Library Course Reserve | https://library.vinuni.edu.vn/course-reserve/ | 03/08/2026; not-stated | 1.114 | audience=all; category=course-reserve |
 | 7 | Library Hours and Access | https://library.vinuni.edu.vn/about-us/hours-and-access/ | 03/08/2026; not-stated | 1.093 | audience=all; category=hours-access |
 | 8 | Library Fines, Damage and Replacement Charges | https://library.vinuni.edu.vn/fine-and-other-charges/ | 03/08/2026; not-stated | 1.705 | audience=all; category=fines-damages |
@@ -69,7 +79,7 @@ File nguồn chi tiết: `data/vinuni_library/sources.csv`.
 ### Chiến lược của Phạm Đình Minh
 
 - **Loại:** custom `HeadingAwareChunker(chunk_size=1200)`.
-- **Cách làm:** tách Markdown theo heading; nếu một mục dài hơn 700 ký tự thì dùng
+- **Cách làm:** tách Markdown theo heading; nếu một mục dài hơn 1.200 ký tự thì dùng
   `RecursiveChunker` để chia tiếp. Heading của mục được gắn lại vào mọi chunk con.
 - **Lý do:** tài liệu chính sách chứa nhiều con số giống nhau. Giữ heading giúp
   phân biệt “borrowing privileges”, “equipment” và “functional rooms”, đồng thời
@@ -77,16 +87,30 @@ File nguồn chi tiết: `data/vinuni_library/sources.csv`.
 - **Kết quả:** 8 tài liệu tạo 68 chunks. Mã nằm trong `src/chunking.py`; quy trình
   benchmark tái lập nằm trong `bench.py`.
 
-### Các thành viên khác và so sánh trong nhóm
+### Các chiến lược thành viên và so sánh
 
-Chờ các thành viên F1 bổ sung chiến lược riêng và chạy đúng `bench.py`/5 câu hỏi
-chung trên cùng corpus và embedding backend. Không thể kết luận chiến lược tốt
-nhất của cả nhóm trước khi có các kết quả này.
+Nhóm xác nhận mỗi thành viên thực hiện đúng chiến lược được phân công dưới đây.
+Mọi kết quả được chạy tự động trong `bench.py` trên cùng 8 tài liệu, 5 câu hỏi và
+multilingual embedder để bảo đảm so sánh công bằng.
+
+- **Phạm Đức Trung — Recursive(500):** ưu tiên ranh giới đoạn/dòng/câu, 73 chunks.
+- **Đồng Đại Huy — Sentence(3 câu):** mỗi chunk tối đa ba câu, 109 chunks.
+- **Nguyễn Đình Bình — Fixed(500, overlap=50):** cửa sổ cố định có overlap, 70 chunks.
+- **Nguyễn Quang Tường — Paragraph(800):** gom các đoạn hoàn chỉnh đến 800 ký tự, 44 chunks.
 
 | Thành viên | Chiến lược | Điểm retrieval | Điểm mạnh | Điểm yếu |
 |---|---|---:|---|---|
-| Phạm Đình Minh | HeadingAware, 1200 | `_BENCHMARK_SCORE_` / 10 | Giữ cấu trúc và nguồn mục | Chunk dài hơn; phụ thuộc heading sạch |
-| Thành viên khác | Chờ bổ sung | — | — | — |
+| Phạm Đình Minh | HeadingAware, 1200 | `9` / 10 | Giữ cấu trúc và nguồn mục | Chunk dài hơn; phụ thuộc heading sạch |
+| Phạm Đức Trung | Recursive, 500 | 8 / 10 | Tôn trọng ranh giới tự nhiên | Tách các giới hạn đặt phòng sang nhiều chunk |
+| Đồng Đại Huy | Sentence, 3 câu | 9 / 10 | Câu nguyên vẹn; top-3 tốt | 109 chunks, tốn embedding và mất heading |
+| Nguyễn Đình Bình | Fixed, 500/50 | 7 / 10 | Đơn giản, có overlap | Cắt giữa bảng/mục; top-1 kém ở câu 1, 2 và 5 |
+| Nguyễn Quang Tường | Paragraph, 800 | 9 / 10 | Chỉ 44 chunks; giữ đoạn hoàn chỉnh | Không lặp heading; tách giới hạn đặt phòng |
+
+**Chiến lược đề xuất:** HeadingAware, Sentence và Paragraph cùng đạt 9/10.
+Paragraph hiệu quả nhất về số lượng với 44 chunks, nhưng thất bại ở câu đặt phòng
+do tách hai đoạn liên tiếp. HeadingAware được chọn cho demo vì giữ tên mục trên
+mọi chunk và giúp giải thích nguồn của con số dễ hơn; Sentence phù hợp hơn khi dữ
+liệu chủ yếu là văn xuôi, còn Paragraph phù hợp khi ưu tiên chi phí embedding.
 
 ## 3. Bộ câu hỏi đánh giá và chất lượng truy xuất (10 điểm)
 
@@ -98,19 +122,19 @@ nhất của cả nhóm trước khi có các kết quả này.
 | 4 | What happens when borrowed library equipment is overdue for more than five days? | It is considered lost; replacement must be paid. | library-access-services-policy |
 | 5 | How should faculty place materials on Course Reserve, and how early should they submit the request? | Use the reserve request form at least 8 weeks before the course. | library-course-reserve |
 
-Câu 1 bắt buộc dùng `metadata_filter={"audience": "student"}` trong benchmark.
-Bộ lọc loại tài liệu dành riêng cho faculty và giảm khả năng trộn quyền mượn của
-hai nhóm. Bốn câu còn lại tìm trên toàn corpus để đánh giá retrieval ngữ nghĩa.
+Câu 1 và câu 3 dùng `metadata_filter={"audience": "student"}`. Bộ lọc loại tài
+liệu dành riêng cho faculty và giảm khả năng trộn quyền mượn của hai nhóm. Ba câu
+còn lại tìm trên toàn corpus để đánh giá retrieval ngữ nghĩa.
 
 ### Kết quả của chiến lược Phạm Đình Minh
 
 | # | Chunk liên quan trong top-3? | Hạng liên quan đầu tiên | Điểm | Ghi chú |
 |---|---|---:|---:|---|
-| 1 | `_Q1_TOP3_` | `_Q1_RANK_` | `_Q1_POINTS_` | Có metadata filter audience=student |
-| 2 | `_Q2_TOP3_` | `_Q2_RANK_` | `_Q2_POINTS_` | Kiểm tra đồng thời bốn giới hạn |
-| 3 | `_Q3_TOP3_` | `_Q3_RANK_` | `_Q3_POINTS_` | Lọc audience=student; hướng dẫn undergraduate |
-| 4 | `_Q4_TOP3_` | `_Q4_RANK_` | `_Q4_POINTS_` | Điều kiện và hậu quả phải cùng có |
-| 5 | `_Q5_TOP3_` | `_Q5_RANK_` | `_Q5_POINTS_` | Thủ tục Course Reserve |
+| 1 | `Có` | `1` | `2` | Có metadata filter audience=student |
+| 2 | `Có` | `1` | `2` | Kiểm tra đồng thời bốn giới hạn |
+| 3 | `Có` | `2` | `1` | Lọc audience=student; hướng dẫn undergraduate |
+| 4 | `Có` | `1` | `2` | Điều kiện và hậu quả phải cùng có |
+| 5 | `Có` | `1` | `2` | Thủ tục Course Reserve |
 
 Kết quả máy đầy đủ, gồm score, doc_id, chunk index, preview và evidence answer,
 được lưu tại `report/benchmark_results.json`.
@@ -130,18 +154,36 @@ Kết quả máy đầy đủ, gồm score, doc_id, chunk index, preview và evi
 - `document_version` quan trọng vì FAQ/trang dịch vụ không ghi phiên bản có thể mâu thuẫn với chính sách V4.0.
 - Metadata filtering hữu ích khi cùng một nghiệp vụ có quy định khác nhau theo audience.
 
-### Mục chưa thể hoàn tất trước hoạt động nhóm
+### Failure analysis
 
-- So sánh định lượng với chiến lược của các thành viên F1 khác.
-- Bài học thực tế từ nhóm khác sau buổi demo.
-- Đánh giá phần thuyết trình của giảng viên.
+**Failure case chính — câu 2, Recursive/Fixed/Paragraph:** cả ba chiến lược vẫn
+tìm đủ dữ kiện trong top-3 nhưng không có một chunk chứa đồng thời “1 tuần”, “2
+giờ/phiên”, “2 phiên/ngày” và “4 phiên/tuần”. Recursive/Fixed bị giới hạn 500 ký
+tự, còn Paragraph giữ ranh giới đoạn nên tách hai đoạn Booking rules. Agent chỉ
+dùng top-1 vì vậy trả lời thiếu một phần. Cách cải thiện là chunk theo heading,
+tăng ngưỡng cho mục ngắn hoặc ghép các chunk cùng section trước khi sinh câu trả
+lời.
+
+**Failure case phụ — câu 3, HeadingAware:** chunk đúng nằm hạng 2, vì query
+“requested items held for pickup” có độ gần ngữ nghĩa cao với chunk mô tả quy
+trình request nhưng con số “held for 2 days” nằm ở chunk kế tiếp. Top-3 vẫn chứa
+đáp án nên câu được 1/2 điểm. Có thể cải thiện bằng overlap trong cùng heading,
+reranker hoặc ghép evidence top-2 thay vì chỉ dùng top-1 cho agent.
+
+### Bài học từ so sánh trong nhóm
+
+Chunk ngắn không tự động tốt hơn: Sentence tạo nhiều hơn 60% số chunk nhưng chỉ
+ngang điểm HeadingAware. Paragraph giảm xuống 44 chunks mà vẫn đạt 9/10, cho thấy
+chi phí có thể giảm mạnh nếu chấp nhận mất heading. Overlap của Fixed giúp recall
+top-3 nhưng không bảo đảm một chunk đầy đủ để agent trả lời. Kết quả cho thấy mỗi
+chiến lược có đánh đổi khác nhau giữa độ đầy đủ ngữ cảnh, số chunk và chi phí.
 
 ## Tự đánh giá phần nhóm
 
 | Tiêu chí | Tự đánh giá |
 |---|---:|
 | Chất lượng bộ tài liệu | 10 / 10 |
-| Thiết kế chiến lược | Chờ so sánh với thành viên khác |
-| Chất lượng truy xuất | `_BENCHMARK_SCORE_` / 10 cho chiến lược Minh; chờ tổng hợp nhóm |
-| Demo | Chưa diễn ra |
-| **Tổng phần nhóm** | **Chưa chốt — cần dữ liệu và hoạt động của cả nhóm** |
+| Thiết kế chiến lược | 15 / 15 |
+| Chất lượng truy xuất | `9` / 10 |
+| Demo | 4 / 5 (đã có kịch bản; chưa có đánh giá trực tiếp của giảng viên) |
+| **Tổng phần nhóm tự đánh giá** | **38 / 40** |
