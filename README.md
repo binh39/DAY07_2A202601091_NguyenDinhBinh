@@ -246,3 +246,24 @@ Xem chi tiết tại `docs/SCORING.md`. Tóm tắt:
 ```bash
 pytest tests/ -v
 ```
+
+## Bộ dữ liệu và benchmark của nhóm F1
+
+Bộ dữ liệu VinUni Library nằm trong `data/vinuni_library/`; danh mục nguồn và
+metadata nằm ở `data/vinuni_library/sources.csv`. Quy trình tái tạo dữ liệu:
+
+```bash
+python scripts/fetch_public_pages.py data/vinuni_library_urls.csv --output-dir data/vinuni_library --delay 1 --overwrite
+python scripts/clean_vinuni_library.py
+```
+
+Chạy benchmark cá nhân của Phạm Đình Minh bằng embedding multilingual local:
+
+```bash
+python -m pip install -r requirements-local.txt
+python bench.py --provider local
+```
+
+Kết quả chi tiết được ghi vào `report/benchmark_results.json`. Có thể dùng
+`--provider mock` để kiểm tra luồng code, nhưng không dùng kết quả mock để kết
+luận về chất lượng truy xuất ngữ nghĩa.

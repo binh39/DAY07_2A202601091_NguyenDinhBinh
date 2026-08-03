@@ -134,6 +134,9 @@ def robots_allowed(url: str, user_agent: str) -> bool:
     except (HTTPError, URLError, OSError) as error:
         print(f"Skipping {url}: cannot verify {robots_url} ({error})", file=sys.stderr)
         return False
+
+    parser = RobotFileParser(robots_url)
+    parser.parse(robots_text.splitlines())
     if not parser.can_fetch(user_agent, url):
         print(f"Skipping {url}: disallowed by robots.txt", file=sys.stderr)
         return False
